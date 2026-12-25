@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Telltale: tools that spot fakes and hidden instructions</title>
-  <meta name="description" content="Projects by Siddharth T. Selvan. A deepfake detector and a prompt-injection firewall that run entirely in your browser.">
+  <meta name="description" content="Projects by Siddharth T. Selvan. A deepfake detector, a prompt-injection firewall and AR business cards that run entirely in your browser.">
   <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 11c8-6 14 6 24 0' fill='none' stroke='%23C8202F' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 22c8-6 14 6 24 0' fill='none' stroke='%23087A56' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
     <canvas id="yarn" aria-hidden="true"></canvas>
     <div class="intro">
       <h1>Telltale</h1>
-      <p class="lede">On a sail, a telltale is a strip of yarn that shows what the wind is really doing. These tools do the same for photos, videos and prompts.</p>
+      <p class="lede">On a sail, a telltale is a strip of yarn that shows what the wind is really doing. Unmask and Tripwire do the same for photos, videos and prompts. HoloCard is for the people you meet.</p>
       <p class="by">Built by <b>Siddharth T. Selvan</b>, computer science student at VIT Vellore and AI intern at Bosch in Bengaluru. Open to full-time remote roles from July 2027.</p>
       <p class="contact"><a href="mailto:siddharth.selvan@gmail.com">Email</a><a href="https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/">LinkedIn</a><a href="https://github.com/agreeablestructure95">GitHub</a></p>
     </div>
@@ -47,9 +47,21 @@
       </div>
     </article>
 
+    <article class="project port">
+      <a class="shot" href="holocard-app/" tabindex="-1" aria-hidden="true"><img src="assets/holocard.webp" width="1152" height="648" alt="" loading="lazy"></a>
+      <div class="copy">
+        <h2>HoloCard</h2>
+        <p>Business cards you can turn over on a screen, hand out as a QR code, and see stand up in AR. A web app and an Android app, with no account and no database: each card is stored in its own link.</p>
+        <dl>
+          <div><dt>1.5 px or less</dt><dd>median AR corner error in six of seven test poses on synthetic video. The seventh, far away, isn't picked up</dd></div>
+        </dl>
+        <p class="go"><a class="open" href="holocard-app/">Make a card</a><a href="https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk">Android app</a><a href="https://github.com/agreeablestructure95/holocard-app">Code and write-up</a></p>
+      </div>
+    </article>
+
     <section class="private">
       <h2>Nothing you check is uploaded</h2>
-      <p>No server handles your files. Each tool downloads its models once and runs them on your device, so your photos and text stay with you.</p>
+      <p>No server handles your files. Unmask and Tripwire download their models once and run them on your device, so your photos and text stay with you.</p>
     </section>
   </main>
 
