@@ -12,10 +12,10 @@ function layout() {
   W = r.width; H = r.height;
   canvas.width = W * k; canvas.height = H * k;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  const wide = W > 1000;
+  const wide = W > 1240;
   // in pairs, as on a real sail; clear of the text
   const spots = wide ? [[0.66, 0.5], [0.73, 0.7], [0.62, 0.87]] : [[0.06, 34 / H], [0.52, 46 / H]];
-  const len = wide ? Math.min(250, W * 0.18) : W * 0.36;
+  const len = wide ? Math.min(250, W * 0.18) : W > 860 ? W * 0.22 : W * 0.36;
   yarns = spots.flatMap(([x, y], i) => [[PORT, 0], [STARBOARD, 26]].map(([color, dy], j) => (
     { x: W * x + j * 14, y: H * y + dy, color, len, seed: i * 2.1 + j * 0.9, stir: 0 })));
 }
