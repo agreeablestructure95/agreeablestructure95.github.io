@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telltale: tools that spot fakes and hidden instructions</title>
+  <meta name="description" content="Projects by Siddharth T. Selvan. A deepfake detector and a prompt-injection firewall that run entirely in your browser.">
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 11c8-6 14 6 24 0' fill='none' stroke='%23C8202F' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 22c8-6 14 6 24 0' fill='none' stroke='%23087A56' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="sail">
+    <canvas id="yarn" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>Telltale</h1>
+      <p class="lede">On a sail, a telltale is a strip of yarn that shows what the wind is really doing. These tools do the same for photos, videos and prompts.</p>
+      <p class="by">Built by <b>Siddharth T. Selvan</b>, computer science student at VIT Vellore and AI intern at Bosch in Bengaluru. Open to full-time remote roles from July 2027.</p>
+      <p class="contact"><a href="mailto:siddharth.selvan@gmail.com">Email</a><a href="https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/">LinkedIn</a><a href="https://github.com/agreeablestructure95">GitHub</a></p>
+    </div>
+  </header>
+
+  <main>
+    <article class="project port">
+      <a class="shot" href="deepfake-detector/" tabindex="-1" aria-hidden="true"><img src="assets/unmask.webp" width="1152" height="648" alt=""></a>
+      <div class="copy">
+        <h2>Unmask</h2>
+        <p>Checks a photo or video for face swaps and AI generation, marks where the evidence is, and says "inconclusive" when it isn't sure.</p>
+        <dl>
+          <div><dt>0.961 AUC</dt><dd>on 658 face-swap test videos it never trained on</dd></div>
+          <div><dt>0.89 AUC</dt><dd>on images from two generators left out of training</dd></div>
+        </dl>
+        <p class="go"><a class="open" href="deepfake-detector/">Check a photo</a><a href="https://github.com/agreeablestructure95/deepfake-detector">Code and write-up</a></p>
+      </div>
+    </article>
+
+    <article class="project starboard">
+      <a class="shot" href="tripwire/" tabindex="-1" aria-hidden="true"><img src="assets/tripwire.webp" width="1152" height="648" alt="" loading="lazy"></a>
+      <div class="copy">
+        <h2>Tripwire</h2>
+        <p>Finds instructions hidden in prompts, emails and web pages before a language model reads them, including text in invisible characters.</p>
+        <dl>
+          <div><dt>23% false alarms</dt><dd>on harmless prompts full of trigger words; a widely used open detector flags 54%</dd></div>
+          <div><dt>F1 0.34</dt><dd>on a dataset it never saw, where that same detector does better. The write-up explains the trade-off</dd></div>
+        </dl>
+        <p class="go"><a class="open" href="tripwire/">Scan a prompt</a><a href="https://github.com/agreeablestructure95/tripwire">Code and write-up</a></p>
+      </div>
+    </article>
+
+    <section class="private">
+      <h2>Nothing you check is uploaded</h2>
+      <p>No server handles your files. Each tool downloads its models once and runs them on your device, so your photos and text stay with you.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Set in Archivo. <a href="https://github.com/agreeablestructure95/agreeablestructure95.github.io">Source of this page</a></p>
+  </footer>
+  <script src="assets/yarn.js" type="module"></script>
+</body>
+</html>
