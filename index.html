@@ -3,84 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Telltale: tools that spot fakes and hidden instructions</title>
-  <meta name="description" content="Projects by Siddharth T. Selvan. A deepfake detector, a prompt-injection firewall AR business cards and Formula 1 pace forecasts.">
+  <title>Siddharth T. Selvan, AI and machine learning engineer</title>
+  <meta name="description" content="Portfolio of Siddharth T. Selvan: deepfake detection, prompt-injection defense, retrieval over internet standards, an AI video editor, AR business cards and Formula 1 forecasting. Open to full-time roles from July 2027.">
+  <link rel="canonical" href="https://agreeablestructure95.github.io/">
+  <meta property="og:title" content="Siddharth T. Selvan, AI and machine learning engineer">
+  <meta property="og:description" content="Draw a Formula 1 driver's next ten laps, see how you did against my model, then look at the work.">
+  <meta property="og:image" content="https://agreeablestructure95.github.io/assets/share.jpg">
+  <meta property="og:url" content="https://agreeablestructure95.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffcf33">
   <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 11c8-6 14 6 24 0' fill='none' stroke='%23C8202F' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M4 22c8-6 14 6 24 0' fill='none' stroke='%23087A56' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/source-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/icon.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Siddharth T. Selvan","jobTitle":"AI and Machine Learning Engineer","url":"https://agreeablestructure95.github.io/","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"Vellore Institute of Technology","worksFor":{"@type":"Organization","name":"Bosch Global Software Technologies"},"sameAs":["https://github.com/agreeablestructure95","https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/"]}</script>
 </head>
 <body>
-  <header class="sail">
-    <canvas id="yarn" aria-hidden="true"></canvas>
-    <div class="intro">
-      <h1>Telltale</h1>
-      <p class="lede">On a sail, a telltale is a strip of yarn that shows what the wind is really doing. Unmask and Tripwire do the same for photos, videos and prompts. HoloCard is for the people you meet, and Ten Laps Ahead is for race day.</p>
-      <p class="by">Built by <b>Siddharth T. Selvan</b>, computer science student at VIT Vellore and AI intern at Bosch in Bengaluru. Open to full-time remote roles from July 2027.</p>
-      <p class="contact"><a href="mailto:siddharth.selvan@gmail.com">Email</a><a href="https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/">LinkedIn</a><a href="https://github.com/agreeablestructure95">GitHub</a></p>
-    </div>
-  </header>
+  <a class="skip" href="#work">Skip to the work</a>
+  <div class="top">
+    <header>
+      <a class="name" href="./">Siddharth T. Selvan</a>
+      <nav aria-label="Page"><a href="#work">Work</a><a href="#background">Background</a><a href="assets/Siddharth_Selvan_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+    </header>
+    <h1>I build machine learning and test it on data it has never seen.</h1>
+    <section class="game" aria-labelledby="ask">
+      <div class="ask">
+        <h2 id="ask">Your turn. Draw the next ten laps.</h2>
+        <p id="say" aria-live="polite">These are real lap times from the 2026 Formula 1 season. Lower is faster. Draw what you think comes next, then see what happened and what my model said.</p>
+        <div class="buttons"><button id="again" type="button">Another driver</button><button id="reveal" type="button">Just show me</button></div>
+      </div>
+      <div id="chart" class="chart" tabindex="0" role="group" aria-label="Lap time chart. Use the left and right arrow keys to choose a lap, up and down to change your guess, and Enter to see what happened."></div>
+      <noscript><p>The game needs JavaScript. The work below doesn't.</p></noscript>
+    </section>
+  </div>
 
   <main>
-    <article class="project port">
-      <a class="shot" href="deepfake-detector/" tabindex="-1" aria-hidden="true"><img src="assets/unmask.webp" width="1152" height="648" alt=""></a>
-      <div class="copy">
-        <h2>Unmask</h2>
-        <p>Checks a photo or video for face swaps and AI generation, marks where the evidence is, and says "inconclusive" when it isn't sure.</p>
-        <dl>
-          <div><dt>0.961 AUC</dt><dd>on 658 face-swap test videos it never trained on</dd></div>
-          <div><dt>0.89 AUC</dt><dd>on images from two generators left out of training</dd></div>
-        </dl>
-        <p class="go"><a class="open" href="deepfake-detector/">Check a photo</a><a href="https://github.com/agreeablestructure95/deepfake-detector">Code and write-up</a></p>
-      </div>
-    </article>
+    <p class="who">I'm an AI intern at Bosch in Bengaluru, where I work on making models small enough for edge devices, and a final-year computer science student at VIT Vellore. In my own time I build things people can open and use. Each one below says how well it works, and where it doesn't.</p>
 
-    <article class="project starboard">
-      <a class="shot" href="tripwire/" tabindex="-1" aria-hidden="true"><img src="assets/tripwire.webp" width="1152" height="648" alt="" loading="lazy"></a>
-      <div class="copy">
-        <h2>Tripwire</h2>
-        <p>Finds instructions hidden in prompts, emails and web pages before a language model reads them, including text in invisible characters.</p>
-        <dl>
-          <div><dt>23% false alarms</dt><dd>on harmless prompts full of trigger words; a widely used open detector flags 54%</dd></div>
-          <div><dt>F1 0.34</dt><dd>on a dataset it never saw, where that same detector does better. The write-up explains the trade-off</dd></div>
-        </dl>
-        <p class="go"><a class="open" href="tripwire/">Scan a prompt</a><a href="https://github.com/agreeablestructure95/tripwire">Code and write-up</a></p>
-      </div>
-    </article>
+    <section id="work" class="work" aria-label="Work">
+      <article>
+        <a class="shot" href="deepfake-detector/" tabindex="-1" aria-hidden="true"><img src="assets/unmask.webp" width="1152" height="648" alt=""></a>
+        <h2><a href="deepfake-detector/">Unmask</a></h2>
+        <p>Checks a photo or video for face swaps and AI generation, and marks where the evidence is. Everything runs in your browser, so nothing is uploaded.</p>
+        <dl><div><dt>Holds up</dt><dd>0.961 AUC on 658 face-swap videos kept out of training</dd></div><div><dt>Falls short</dt><dd>0.89 on images from AI generators it never trained on, so it says "inconclusive" when unsure</dd></div></dl>
+        <p class="tech">PyTorch, CLIP, ONNX Runtime, FastAPI</p>
+        <p class="go"><a href="deepfake-detector/">Check a photo</a><a href="https://github.com/agreeablestructure95/deepfake-detector">Code</a></p>
+      </article>
 
-    <article class="project port">
-      <a class="shot" href="holocard-app/" tabindex="-1" aria-hidden="true"><img src="assets/holocard.webp" width="1152" height="648" alt="" loading="lazy"></a>
-      <div class="copy">
-        <h2>HoloCard</h2>
-        <p>Business cards you can turn over on a screen, hand out as a QR code, and see stand up in AR. A web app and an Android app, with no account. Change your card and everyone who has it sees the new version, and the server only ever holds encrypted copies.</p>
-        <dl>
-          <div><dt>1.3 px or less</dt><dd>median AR corner error across all seven test poses for a live card, on synthetic video</dd></div>
-        </dl>
-        <p class="go"><a class="open" href="holocard-app/">Make a card</a><a href="https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk">Android app</a><a href="https://github.com/agreeablestructure95/holocard-app">Code and write-up</a></p>
-      </div>
-    </article>
+      <article>
+        <a class="shot" href="tripwire/" tabindex="-1" aria-hidden="true"><img src="assets/tripwire.webp" width="1152" height="648" alt="" loading="lazy"></a>
+        <h2><a href="tripwire/">Tripwire</a></h2>
+        <p>Catches instructions hidden in prompts, emails and web pages before a language model reads them, including text in invisible characters.</p>
+        <dl><div><dt>Holds up</dt><dd>23% false alarms on harmless prompts full of trigger words, where a widely used open detector raises 54%</dd></div><div><dt>Falls short</dt><dd>F1 of 0.34 on one dataset it never saw, where that same detector gets 0.58</dd></div></dl>
+        <p class="tech">scikit-learn, multilingual E5 embeddings, JavaScript</p>
+        <p class="go"><a href="tripwire/">Scan a prompt</a><a href="https://github.com/agreeablestructure95/tripwire">Code</a></p>
+      </article>
 
-    <article class="project starboard">
-      <a class="shot" href="ten-laps-ahead/" tabindex="-1" aria-hidden="true"><img src="assets/ten-laps-ahead.webp" width="1152" height="648" alt="" loading="lazy"></a>
-      <div class="copy">
-        <h2>Ten Laps Ahead</h2>
-        <p>Stop any 2026 Formula 1 race at any lap. A model that has seen nothing after it forecasts each driver's next ten laps on the same tyres, and then you see what happened.</p>
-        <dl>
-          <div><dt>21 of 23 races</dt><dd>where it beats guessing that nothing changes, in a season it never trained on</dd></div>
-          <div><dt>6% less error</dt><dd>than the best simple guess. Same as now is hard to beat, and the page says so</dd></div>
-        </dl>
-        <p class="go"><a class="open" href="ten-laps-ahead/">Stop a race</a><a href="https://github.com/agreeablestructure95/ten-laps-ahead">Code and write-up</a></p>
-      </div>
-    </article>
+      <article>
+        <a class="shot" href="https://request-for-answers-six.vercel.app/" tabindex="-1" aria-hidden="true"><img src="assets/request-for-answers.webp" width="1440" height="900" alt="" loading="lazy"></a>
+        <h2><a href="https://request-for-answers-six.vercel.app/">Request for Answers</a></h2>
+        <p>Answers questions about how the internet works from 772 of its official standards. Every claim needs an exact quote, and claims without one are dropped.</p>
+        <dl><div><dt>Holds up</dt><dd>Fine-tuning doubled how often the exact section is in the top five, from 23% to 48% of 577 unseen questions</dd></div><div><dt>Falls short</dt><dd>That still misses the exact section about half the time</dd></div></dl>
+        <p class="tech">Retrieval-augmented generation, TypeScript, React</p>
+        <p class="go"><a href="https://request-for-answers-six.vercel.app/">Ask a question</a><a href="https://github.com/agreeablestructure95/request-for-answers">Code</a></p>
+      </article>
 
-    <section class="private">
-      <h2>Nothing you check is uploaded</h2>
-      <p>No server handles your files. Unmask and Tripwire download their models once and run them on your device, so your photos and text stay with you.</p>
+      <article>
+        <a class="shot" href="https://github.com/agreeablestructure95/razorcut" tabindex="-1" aria-hidden="true"><img src="assets/razorcut.webp" width="1440" height="900" alt="" loading="lazy"></a>
+        <h2><a href="https://github.com/agreeablestructure95/razorcut">Razorcut</a></h2>
+        <p>A video editor you talk to. It marks its cuts on the timeline in red and waits for your yes. Transcription, 8K upscaling and frame smoothing all run in the browser.</p>
+        <dl><div><dt>Holds up</dt><dd>500 edits in a row on a 70-minute recording, with 95% of frames within 21 ms</dd></div><div><dt>Falls short</dt><dd>AI upscaling took about 30 seconds a frame on a computer with no graphics chip</dd></div></dl>
+        <p class="tech">TypeScript, WebGPU, Whisper, Real-ESRGAN, RIFE</p>
+        <p class="go"><a href="https://github.com/agreeablestructure95/razorcut">Code and write-up</a></p>
+      </article>
+
+      <article>
+        <a class="shot" href="holocard-app/" tabindex="-1" aria-hidden="true"><img src="assets/holocard.webp" width="1152" height="648" alt="" loading="lazy"></a>
+        <h2><a href="holocard-app/">HoloCard</a></h2>
+        <p>Business cards that stand up in AR when someone scans them. Change yours and everyone who has it sees the new one, while the server only ever holds encrypted copies.</p>
+        <dl><div><dt>Holds up</dt><dd>Card corners tracked to a median of 1.3 pixels or less in all seven test poses</dd></div><div><dt>Falls short</dt><dd>Those poses are synthetic video. It hasn't been measured on a range of real phones</dd></div></dl>
+        <p class="tech">Three.js, Cloudflare Workers, Android</p>
+        <p class="go"><a href="holocard-app/">Make a card</a><a href="https://github.com/agreeablestructure95/holocard-app/releases/latest/download/HoloCard.apk">Android app</a><a href="https://github.com/agreeablestructure95/holocard-app">Code</a></p>
+      </article>
+
+      <article>
+        <a class="shot" href="ten-laps-ahead/" tabindex="-1" aria-hidden="true"><img src="assets/ten-laps-ahead.webp" width="1152" height="648" alt="" loading="lazy"></a>
+        <h2><a href="ten-laps-ahead/">Ten Laps Ahead</a></h2>
+        <p>The model from the game above. Stop any 2026 race at any lap and it forecasts every driver's next ten on the same tyres.</p>
+        <dl><div><dt>Holds up</dt><dd>Beats "nothing changes" in 21 of 23 races, in a season it never trained on</dd></div><div><dt>Falls short</dt><dd>By 6% overall. Over ten laps, "same as now" is hard to beat</dd></div></dl>
+        <p class="tech">Python, LightGBM, pandas</p>
+        <p class="go"><a href="ten-laps-ahead/">Stop a race</a><a href="https://github.com/agreeablestructure95/ten-laps-ahead">Code</a></p>
+      </article>
+    </section>
+
+    <section id="background" class="background">
+      <div>
+        <h2>Experience</h2>
+        <h3>AI Intern, Bosch Global Software Technologies</h3>
+        <p class="when">Bengaluru, July 2026 to now</p>
+        <p>Model optimization in a Quantum-AI project that aims to cut the size and compute needs of AI models, so they can run cost-efficiently on edge devices.</p>
+        <h3>Web Development Intern, WorxWide Consulting</h3>
+        <p class="when">Gurugram, June to July 2023</p>
+        <p>Responsive pages and reusable front-end components, built with designers and developers.</p>
+        <h2>Education</h2>
+        <h3>Integrated M.Tech in Computer Science and Engineering</h3>
+        <p class="when">Vellore Institute of Technology, 2022 to 2027</p>
+      </div>
+      <div>
+        <h2>Tools I work with</h2>
+        <dl class="tools">
+          <div><dt>Machine learning</dt><dd>Python, PyTorch, Hugging Face Transformers, scikit-learn, LightGBM, OpenCV, ONNX Runtime</dd></div>
+          <div><dt>Language models</dt><dd>Retrieval-augmented generation, embedding fine-tuning, prompt-injection defense, evaluation</dd></div>
+          <div><dt>Web and back end</dt><dd>TypeScript, React, Three.js, Node.js, FastAPI, Flask, MongoDB, Firebase</dd></div>
+          <div><dt>Shipping</dt><dd>Docker, GitHub Actions, Vercel, Cloudflare Workers</dd></div>
+        </dl>
+        <h2>Earlier projects</h2>
+        <h3>AR and VR soil analysis, 2025</h3>
+        <p>A team project in Unity that shows live readings from soil sensors and recommends crops. Patent under process.</p>
+        <h3>Healix, 2025</h3>
+        <p>A healthcare chat assistant with medication reminders and appointments, in React, Flask and Firebase.</p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Set in Archivo. <a href="https://github.com/agreeablestructure95/agreeablestructure95.github.io">Source of this page</a></p>
+  <footer id="contact">
+    <div class="foot">
+      <h2>I'm looking for a <span class="keep">full-time</span> role from July 2027.</h2>
+      <p>AI and machine learning, back end or full stack. Remote, or in India.</p>
+      <p class="reach"><a class="mail" href="mailto:siddharth.selvan@gmail.com">siddharth.selvan@gmail.com</a></p>
+      <p class="reach"><a href="https://www.linkedin.com/in/siddharth-thamarai-selvan-443687273/">LinkedIn</a><a href="https://github.com/agreeablestructure95">GitHub</a><a href="assets/Siddharth_Selvan_Resume.pdf">Résumé (PDF)</a></p>
+      <p class="small">Lap times from <a href="https://openf1.org">OpenF1</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The 20 stretches were picked at random, one per race. Not associated with Formula 1, the FIA or any team. F1 and FORMULA ONE are trademarks of Formula One Licensing B.V.</p>
+    </div>
   </footer>
-  <script src="assets/yarn.js" type="module"></script>
+  <script src="assets/laps.js" type="module"></script>
 </body>
 </html>

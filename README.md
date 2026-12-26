@@ -1,12 +1,15 @@
-# Telltale
+# agreeablestructure95.github.io
 
-The home page for my projects: [agreeablestructure95.github.io](https://agreeablestructure95.github.io/).
+My portfolio: [agreeablestructure95.github.io](https://agreeablestructure95.github.io/).
 
-- [Unmask](https://agreeablestructure95.github.io/deepfake-detector/) checks photos and videos for face swaps and AI generation ([code](https://github.com/agreeablestructure95/deepfake-detector)).
-- [Tripwire](https://agreeablestructure95.github.io/tripwire/) finds prompt injection before a language model reads it ([code](https://github.com/agreeablestructure95/tripwire)).
-- [HoloCard](https://agreeablestructure95.github.io/holocard-app/) makes AR business cards ([code](https://github.com/agreeablestructure95/holocard-app)).
-- [Ten Laps Ahead](https://agreeablestructure95.github.io/ten-laps-ahead/) forecasts Formula 1 tyre pace and scores itself ([code](https://github.com/agreeablestructure95/ten-laps-ahead)).
+It opens with a game. You see a dozen real lap times from a 2026 Formula 1 race and draw the next ten, then find out what happened and how you did against my [forecasting model](https://github.com/agreeablestructure95/ten-laps-ahead), which never trained on that season. It works with a mouse, a finger or the keyboard.
 
-Unmask and Tripwire run entirely in the browser. On a sail, a telltale is a strip of yarn that shows what the wind is really doing.
+Below that, each project says where it holds up and where it falls short.
 
-Plain HTML, CSS and JavaScript with no build step. The Archivo typeface is under the SIL Open Font License (`assets/archivo-OFL.txt`).
+Plain HTML, CSS and JavaScript with no build step.
+
+## Licences
+
+`assets/stints.json` comes from [OpenF1](https://openf1.org) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). It holds one stretch from each of 20 races, picked at random from stretches with at least 22 clean laps on one set of tyres. Archivo and Source Sans 3 are under the SIL Open Font License (see `assets/*-OFL.txt`).
+
+Not associated with Formula 1, the FIA or any team. F1 and FORMULA ONE are trademarks of Formula One Licensing B.V.
