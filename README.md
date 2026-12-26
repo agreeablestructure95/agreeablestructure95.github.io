@@ -2,7 +2,7 @@
 
 My portfolio: [agreeablestructure95.github.io](https://agreeablestructure95.github.io/).
 
-It opens with a game. You see a dozen real lap times from a 2026 Formula 1 race and draw the next ten, then find out what happened and how you did against my [forecasting model](https://github.com/agreeablestructure95/ten-laps-ahead), which never trained on that season. It works with a mouse, a finger or the keyboard.
+It opens with a game. You see a dozen real lap times from a 2026 Formula 1 race and draw the next ten, then find out what happened and how you did against my [forecasting model](https://github.com/agreeablestructure95/paceline), which never trained on that season. It works with a mouse, a finger or the keyboard.
 
 Below that, each project says where it holds up and where it falls short.
 
