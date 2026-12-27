@@ -1,0 +1,26 @@
+name: Rebuild the portfolio and the résumé
+# Once a day, and whenever a project's entry changes. Numbers come from each project's live results.
+on:
+  schedule: [{ cron: "52 2 * * *" }] # 08:22 in Bengaluru
+  workflow_dispatch:
+  push: { branches: [main], paths: [projects.json, "tools/**", ".github/workflows/build.yml"] }
+permissions: { contents: write }
+concurrency: { group: build }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-writer fonts-crosextra-caladea poppler-utils
+          npm install --silent --prefix /tmp/docx docx@9.8.1
+      # stops, and GitHub sends an email, if a claim stopped being true or the résumé runs past a page
+      - run: NODE_PATH=/tmp/docx/node_modules python3 tools/build.py
+      - run: |
+          git diff --quiet && [ -z "$(git status --porcelain)" ] && exit 0
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Rebuild from the projects' latest results"
+          git push -q

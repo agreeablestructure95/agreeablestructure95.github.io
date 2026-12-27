@@ -1,0 +1,81 @@
+{
+ "facts": {
+  "face_auc": 0.961216835671621,
+  "face_videos": 658.0,
+  "reddit_auc": 0.8519,
+  "reddit_false": 0.0847,
+  "reddit_false_before": 0.7661,
+  "con_none": 73.0,
+  "con_warned": 63.0,
+  "con_rules": 4.0,
+  "con_n": 96.0,
+  "con_total": 576.0,
+  "rc_alone": 43.0,
+  "rc_n": 108.0,
+  "rc_vote": 12.0,
+  "bw_echo": 4.099,
+  "bw_best": 8.541,
+  "bw_worst": 118.422,
+  "ct_saved": 11.0,
+  "rc_best_team": 43.0
+ },
+ "resume": [
+  {
+   "title": "Long Con: Security Testing for AI Agents",
+   "stack": "Python, LLM agents, tool use, llama.cpp",
+   "bullets": [
+    "Built an attacker agent that learns from failed attempts and ran 576 attacks on 4 open LLM assistants",
+    "Cut successful attacks from 73 of 96 to 4 with rule-based permission checks; warning prompts left 63"
+   ]
+  },
+  {
+   "title": "Normative: RAG Search over Internet Standards",
+   "stack": "Python, PyTorch, TypeScript, React, LLM API",
+   "bullets": [
+    "Built and deployed a RAG application over 772 standards that drops any claim it cannot quote exactly",
+    "Raised top-5 retrieval on 577 held-out questions from 23% to 48% with fine-tuning and hybrid search"
+   ]
+  },
+  {
+   "title": "Root Cause, Bullwhip and Code Three: Multi-Agent Simulations",
+   "stack": "Python, LLM agents, Numba",
+   "bullets": [
+    "Tested 4 multi-agent designs on simulated outages; none beat a single agent (43 of 108 solved)",
+    "Ran 66 supply-chain games on real sales data; a one-line rule cost half as much as the best LLM team",
+    "Trained simulated ambulance dispatch on real calls; reached held-out emergencies 11 s sooner"
+   ]
+  },
+  {
+   "title": "Tripwire: Prompt-Injection Detection for LLMs",
+   "stack": "Python, scikit-learn, embeddings, Docker",
+   "bullets": [
+    "Trained NLP classifiers that reach 93–95% recall at 2–3% false positives on 2 public test sets",
+    "Flagged 23% of harmless prompts built to fool detectors, where ProtectAI’s DeBERTa model flagged 54%"
+   ]
+  },
+  {
+   "title": "Unmask: Deepfake Detection",
+   "stack": "Python, PyTorch, CLIP, OpenCV, ONNX Runtime, FastAPI",
+   "bullets": [
+    "Trained a computer vision classifier that reached 0.961 AUC on 658 held-out face-swap videos (DFDC)",
+    "Quantized the model to 8-bit weights (101 MB) with no loss in AUC and deployed it to run in the browser",
+    "Traced 77% false alarms on real Reddit photos to narrow training data; retraining cut them to 8%"
+   ]
+  },
+  {
+   "title": "Razorcut: Voice and Chat Video Editor",
+   "stack": "TypeScript, WebGPU, Whisper, LLM API",
+   "bullets": [
+    "Built an LLM assistant that turns voice and text requests into checked, reversible timeline edits"
+   ]
+  },
+  {
+   "title": "AR–VR Soil Analysis: Team Project, Patent Under Process",
+   "stack": "Unity, IoT, NPK sensors",
+   "bullets": [
+    "Turned live soil sensor readings into AR/VR nutrient views and crop recommendations"
+   ]
+  }
+ ],
+ "layout": 4910
+}

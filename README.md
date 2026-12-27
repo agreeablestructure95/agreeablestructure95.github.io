@@ -6,7 +6,13 @@ It opens with a game. You see a dozen real lap times from a 2026 Formula 1 race 
 
 Below that, each project says where it holds up and where it falls short.
 
-Plain HTML, CSS and JavaScript with no build step.
+## It keeps itself up to date
+
+`projects.json` is the one place that describes my projects. A script fills in the numbers from each project's own published results, then writes the project cards and my one-page [résumé](https://agreeablestructure95.github.io/assets/Siddharth_Selvan_Resume.pdf). GitHub runs it every morning and after every change.
+
+It refuses to publish if a claim such as "no team did better" stops being true, or if the résumé runs past a page.
+
+The page itself is plain HTML, CSS and JavaScript.
 
 ## Licences
 
