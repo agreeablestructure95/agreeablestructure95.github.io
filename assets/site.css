@@ -32,7 +32,7 @@ h1 { font-weight: 800; font-stretch: 118%; font-size: clamp(38px, 6.1vw, 98px); 
 .game { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(20px, 2.1vw, 36px) clamp(20px, 2.6vw, 44px); }
 .ask h2 { font-weight: 750; font-size: 27px; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
 #say { margin: 12px 0 20px; min-height: 7.5em; } #say b { font-weight: 700; } #say strong { display: block; font: 750 23px/1.2 Archivo; margin-bottom: 8px; }
-.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.buttons { display: flex; gap: 10px; white-space: nowrap; } @media (max-width: 350px) { .buttons { flex-wrap: wrap; } }
 button { font-weight: 650; font-size: 17px; padding: 11px 18px; border: 1px solid var(--rim); background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .45)); color: var(--ink); border-radius: 99px; cursor: pointer; box-shadow: inset 0 1px 1px #fff, 0 6px 14px -6px rgba(15, 59, 44, .4); }
 #reveal, #again.next { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 6px 14px -6px rgba(15, 59, 44, .7); }
 button:hover { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none; } button[hidden] { display: none; }
@@ -83,3 +83,18 @@ footer h2 + p { margin: 20px 0 34px; font-size: 22px; }
 @media (prefers-reduced-transparency: reduce) { .glass { background: #f5faf6; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (forced-colors: active) { .mail { color: LinkText; } }
 .key { paint-order: stroke; stroke: rgba(255, 255, 255, .75); stroke-width: 4px; stroke-linejoin: round; }
+
+/* As a card scrolls in, its screenshot tips up to face you and light runs across it, the way foil catches a lamp.
+   Only position and tilt change, so it costs the phone nothing, and there is no library behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shot { position: relative; animation: face both linear; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
+    .shot::after { content: ""; position: absolute; inset: -10% -60%; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .5) 46%, rgba(217, 204, 255, .42) 50%, rgba(191, 227, 255, .4) 54%, transparent 62%); pointer-events: none; animation: light both linear; animation-timeline: view(); animation-range: entry 40% exit 10%; }
+    @keyframes face { from { transform: perspective(1100px) rotateX(16deg) scale(.96); } to { transform: none; } }
+    @keyframes light { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
+  }
+  /* opening a project: its screenshot grows into the page itself, and shrinks back on return */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(project) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(project), ::view-transition-new(project) { height: 100%; object-fit: cover; object-position: top; }
+}
