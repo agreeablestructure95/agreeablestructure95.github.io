@@ -13,3 +13,5 @@ Plain HTML, CSS and JavaScript with no build step.
 `assets/stints.json` comes from [OpenF1](https://openf1.org) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). It holds one stretch from each of 20 races, picked at random from stretches with at least 22 clean laps on one set of tyres. Archivo and Source Sans 3 are under the SIL Open Font License (see `assets/*-OFL.txt`).
 
 Not associated with Formula 1, the FIA or any team. F1 and FORMULA ONE are trademarks of Formula One Licensing B.V.
+
+Built by [Siddharth T. Selvan](https://agreeablestructure95.github.io/), with Claude as a coding assistant.
