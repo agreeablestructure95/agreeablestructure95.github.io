@@ -84,6 +84,9 @@ footer h2 + p { margin: 20px 0 34px; font-size: 22px; }
 @media (forced-colors: active) { .mail { color: LinkText; } }
 .key { paint-order: stroke; stroke: rgba(255, 255, 255, .75); stroke-width: 4px; stroke-linejoin: round; }
 
+/* fingers need more room than a mouse */
+@media (pointer: coarse) { nav a, .name, .go a, .reach a { display: inline-flex; align-items: center; min-height: 44px; } .go { gap: 0 24px; } .reach { gap: 0 20px; } .work dl { margin-bottom: 8px; } header { padding-block: 5px; } }
+
 /* As a card scrolls in, its screenshot tips up to face you and light runs across it, the way foil catches a lamp.
    Only position and tilt change, so it costs the phone nothing, and there is no library behind it. */
 @media (prefers-reduced-motion: no-preference) {
