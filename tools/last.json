@@ -2,9 +2,9 @@
  "facts": {
   "face_auc": 0.961216835671621,
   "face_videos": 658.0,
-  "reddit_auc": 0.8519,
-  "reddit_false": 0.0847,
-  "reddit_false_before": 0.7661,
+  "reddit_auc": 0.8476,
+  "reddit_false": 0.0877,
+  "reddit_false_before": 0.75,
   "con_none": 73.0,
   "con_warned": 63.0,
   "con_rules": 4.0,
@@ -59,7 +59,7 @@
    "bullets": [
     "Trained a computer vision classifier that reached 0.961 AUC on 658 held-out face-swap videos (DFDC)",
     "Quantized the model to 8-bit weights (101 MB) with no loss in AUC and deployed it to run in the browser",
-    "Traced 77% false alarms on real Reddit photos to narrow training data; retraining cut them to 8%"
+    "Traced 75% false alarms on real Reddit photos to narrow training data; retraining cut them to 9%"
    ]
   },
   {
