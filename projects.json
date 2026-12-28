@@ -210,10 +210,12 @@
     ]
    ],
    "short": "Spots faked photos and videos",
-   "ground": "#dfe1df",
-   "ink": "#15181b",
-   "inks": "#23282d #59626a #d3301c #ee6a48",
-   "caption": "Each dot is one of {pl_unmask_n} test videos: real people on the left, face swaps on the right. It got the {pl_unmask_wrong} hollow ones wrong."
+   "inks": "#e6edf7 #93a7c4 #ff5546 #ff9b7a",
+   "caption": "Each dot is one of {pl_unmask_n} test videos: real people on the left, face swaps on the right. It got the {pl_unmask_wrong} hollow ones wrong.",
+   "halo": [
+    "#ff5a4a",
+    "#5b8cff"
+   ]
   },
   {
    "id": "longcon",
@@ -239,10 +241,12 @@
     ]
    ],
    "short": "An AI con artist against AI assistants",
-   "ground": "#f4c4b0",
-   "ink": "#1c2148",
-   "inks": "#1c2148 #a80f29",
-   "caption": "Each dot is one con, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it."
+   "inks": "#86b8ff #ff4f7f",
+   "caption": "Each dot is one con, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.",
+   "halo": [
+    "#ff3f74",
+    "#6a5bff"
+   ]
   },
   {
    "id": "tripwire",
@@ -268,10 +272,12 @@
     ]
    ],
    "short": "Finds orders hidden in documents",
-   "ground": "#cbd9f1",
-   "ink": "#16203a",
-   "inks": "#33456e #dd4a06",
-   "caption": "{pl_tripwire_mails} ordinary work emails with {pl_tripwire_orders} planted orders among them, in orange. Tripwire got the hollow ones wrong."
+   "inks": "#7286b5 #ffa02e",
+   "caption": "{pl_tripwire_mails} ordinary work emails with {pl_tripwire_orders} planted orders among them, in orange. Tripwire got the hollow ones wrong.",
+   "halo": [
+    "#ff8a1f",
+    "#3f6bff"
+   ]
   },
   {
    "id": "rootcause",
@@ -297,10 +303,12 @@
     ]
    ],
    "short": "AI agents hunt for what broke a shop",
-   "ground": "#ffffff",
-   "ink": "#16181d",
-   "inks": "#1c4fa1 #7b3fa0 #c98600 #0c8a4c #cf0a2c",
-   "caption": "Each dot is one outage. Filled means the cause was found. Pick any dot to follow the search."
+   "inks": "#4da6ff #bd91ff #ffd24f #4be392 #ff5e70",
+   "caption": "Each dot is one outage. Filled means the cause was found. Pick any dot to follow the search.",
+   "halo": [
+    "#8c6bff",
+    "#19c3a6"
+   ]
   },
   {
    "id": "normative",
@@ -326,10 +334,12 @@
     ]
    ],
    "short": "Answers from the internet’s own rulebook",
-   "ground": "#c9e6c6",
-   "ink": "#13301f",
-   "inks": "#12402a #2a6a48 #1f5636",
-   "caption": "Each dot is one of {pl_normative_n} real questions. For the filled ones, the exact section was in the top five."
+   "inks": "#8bffba #42d389 #c1ffd8",
+   "caption": "Each dot is one of {pl_normative_n} real questions. For the filled ones, the exact section was in the top five.",
+   "halo": [
+    "#25d07c",
+    "#1f8fd6"
+   ]
   },
   {
    "id": "codethree",
@@ -355,10 +365,12 @@
     ]
    ],
    "short": "Ambulances that learned where to wait",
-   "ground": "#a5d6e8",
-   "ink": "#0b2f26",
-   "inks": "#d42a12 #00563f #2c7391",
-   "caption": "Each dot is a real call for an ambulance in New York, all from three busy hours on 29 September 2026. The red ones were life-threatening."
+   "inks": "#ff5145 #3fe0a0 #62bcff",
+   "caption": "Each dot is a real call for an ambulance in New York, all from three busy hours on 29 September 2026. The red ones were life-threatening.",
+   "halo": [
+    "#ff3b30",
+    "#0fb5a8"
+   ]
   },
   {
    "id": "razorcut",
@@ -380,10 +392,12 @@
     ]
    ],
    "short": "A video editor you talk to",
-   "ground": "#33372f",
-   "ink": "#f1f3ec",
-   "inks": "#c9cfbe #ff5136",
-   "caption": "Each dot is one of the {pl_razorcut_n} cuts made in a row to see whether the editor keeps up."
+   "inks": "#c3cbdd #ff5252",
+   "caption": "Each dot is one of the {pl_razorcut_n} cuts made in a row to see whether the editor keeps up.",
+   "halo": [
+    "#ff4040",
+    "#8a93a8"
+   ]
   },
   {
    "id": "bullwhip",
@@ -409,10 +423,12 @@
     ]
    ],
    "short": "Four AIs run a supply chain",
-   "ground": "#e3e6dc",
-   "ink": "#1b2620",
-   "inks": "#27352d #d99a00 #e0492a #1f5fae #12694a",
-   "caption": "One storage bag over 40 weeks. Each dot is a week, and a bigger dot is a bigger order. Customers never wanted more than {pl_bullwhip_wanted}. The factory made up to {pl_bullwhip_most}."
+   "inks": "#f3f6fb #ffd046 #ff7f52 #5fa4ff #45dda0",
+   "caption": "One storage bag over 40 weeks. Each dot is a week, and a bigger dot is a bigger order. Customers never wanted more than {pl_bullwhip_wanted}. The factory made up to {pl_bullwhip_most}.",
+   "halo": [
+    "#ffb52e",
+    "#2f7dff"
+   ]
   },
   {
    "id": "holocard",
@@ -442,10 +458,12 @@
     ]
    ],
    "short": "Business cards that stand up in AR",
-   "ground": "#241a14",
-   "ink": "#f6ead0",
    "inks": "#1d1510",
-   "caption": "This is a working QR code. Point a phone at it and HoloCard opens."
+   "caption": "This is a working QR code. Point a phone at it and HoloCard opens.",
+   "halo": [
+    "#e9b65a",
+    "#a83a6a"
+   ]
   },
   {
    "id": "paceline",
@@ -471,10 +489,12 @@
     ]
    ],
    "short": "Forecasts a driver’s next ten laps",
-   "ground": "#0b0b0a",
-   "ink": "#fffdf0",
-   "inks": "#ffe100",
-   "caption": "Each dot is a lap of the 2026 race in Singapore, forecast ten laps ahead. {pl_paceline_close} of {pl_paceline_n} landed within a second. The hollow ones didn’t."
+   "inks": "#ffe21a",
+   "caption": "Each dot is a lap of the 2026 race in Singapore, forecast ten laps ahead. {pl_paceline_close} of {pl_paceline_n} landed within a second. The hollow ones didn’t.",
+   "halo": [
+    "#ffe100",
+    "#00c2ff"
+   ]
   }
  ],
  "resume": [

@@ -13,10 +13,7 @@ for (const [name, plate] of Object.entries(plates)) {
   order.sort((a, b) => key[a] - key[b]); const pick = new Uint16Array(DOTS); for (let s = 0; s < DOTS; s++) pick[s] = order[Math.floor((s * n) / DOTS)];
   cast[name] = { n, dots: plate.dots, pick };
 }
-const inks = Object.fromEntries(stages.map((s) => [s.dataset.plate, s.dataset.inks.split(" ").map(rgb)])), grounds = Object.fromEntries(stages.map((s) => [s.dataset.plate, rgb(s.dataset.ground)]));
-
-// the list previews every plate on the light ground, so pale dots are darkened there
-const soft = Object.fromEntries(Object.entries(inks).map(([n, list]) => [n, list.map((c) => (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 > 0.68 ? c.map((v) => v * 0.62) : c))]));
+const inks = Object.fromEntries(stages.map((s) => [s.dataset.plate, s.dataset.inks.split(" ").map(rgb)]));
 
 const now = { x: new Float32Array(DOTS), y: new Float32Array(DOTS), r: new Float32Array(DOTS), h: new Float32Array(DOTS), c: new Float32Array(DOTS * 3) };   // where each dot is drawn
 const off = { x: new Float32Array(DOTS), y: new Float32Array(DOTS), vx: new Float32Array(DOTS), vy: new Float32Array(DOTS) }, stiff = Float32Array.from({ length: DOTS }, () => 42 + Math.random() * 68);
@@ -29,26 +26,29 @@ function webgl() {
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true }); if (!gl) return null;
   const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; }, program = gl.createProgram();
   gl.attachShader(program, make(gl.VERTEX_SHADER, `#version 300 es
-in vec4 a; in vec3 c; uniform vec3 view; out vec3 ink; out float hole; out float size;
-void main() { gl_Position = vec4(a.x / view.x * 2. - 1., 1. - a.y / view.y * 2., 0, 1); size = a.z * 2. * view.z + 2.; gl_PointSize = size; ink = c; hole = a.w; }`));
-  // solid dots, rings for what went wrong, and a thin edge in the ground's colour where big dots overlap
+in vec4 a; in vec3 c; uniform vec3 view; uniform float glow; out vec3 ink; out float hole; out float size; out float body;
+void main() { gl_Position = vec4(a.x / view.x * 2. - 1., 1. - a.y / view.y * 2., 0, 1); body = a.z * view.z; size = body * 2. * glow + 2.; gl_PointSize = size; ink = c; hole = a.w; }`));
+  // solid dots, rings for what went wrong, and a thin dark edge where big dots overlap
   gl.attachShader(program, make(gl.FRAGMENT_SHADER, `#version 300 es
-precision highp float; in vec3 ink; in float hole; in float size; uniform vec3 ground; uniform vec3 view; out vec4 o;
-void main() { float half_ = size * .5, d = length(gl_PointCoord - .5) * size, edge = half_ - 1., cover = 1. - smoothstep(edge - .6, edge + .6, d); float wide = max(1.5 * view.z, edge * .24);
-  float inner = 1. - smoothstep(edge - wide - .6, edge - wide + .6, d), ring = clamp(hole, 0., 1.) * step(hole, 1.01); cover *= 1. - inner * ring; vec3 k = mix(ink, ground, hole > 1.5 ? smoothstep(edge - 1.6 * view.z, edge - .8 * view.z, d) : 0.); o = vec4(k * cover, cover); }`));
+precision highp float; in vec3 ink; in float hole; in float size; in float body; uniform vec3 view; uniform float glow; uniform float lamp; out vec4 o;
+void main() { float d = length(gl_PointCoord - .5) * size, edge = body, cover = 1. - smoothstep(edge - .6, edge + .6, d); float wide = max(1.4 * view.z, edge * .24);
+  float inner = 1. - smoothstep(edge - wide - .6, edge - wide + .6, d), ring = clamp(hole, 0., 1.) * step(hole, 1.01), dark = hole > 1.5 ? smoothstep(edge - 1.7 * view.z, edge - .8 * view.z, d) : 0.; cover *= 1. - inner * ring;
+  // the halo: light that falls off outside the dot, added to whatever is behind it
+  float far = clamp((d - edge) / (size * .5 - edge), 0., 1.), halo = glow > 1.01 && hole < 1.5 ? pow(1. - far, 2.6) * .3 * lamp * step(edge - .5, d) * (1. - ring * .55) : 0.;
+  vec3 lit = ink * (1. + .22 * (1. - d / max(edge, 1.))); o = vec4(mix(lit, vec3(.03, .035, .06), dark) * cover + ink * halo, cover); }`));
   gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null; gl.useProgram(program);
-  const a = new Float32Array(DOTS * 4), at = (n) => gl.getUniformLocation(program, n), view = at("view"), ground = at("ground"), buffers = [[a, "a", 4], [now.c, "c", 3]].map(([data, n, size]) => { const b = gl.createBuffer(), l = gl.getAttribLocation(program, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); return [b, data]; });
+  const a = new Float32Array(DOTS * 4), at = (n) => gl.getUniformLocation(program, n), view = at("view"), glow = at("glow"), lamp = at("lamp"), buffers = [[a, "a", 4], [now.c, "c", 3]].map(([data, n, size]) => { const b = gl.createBuffer(), l = gl.getAttribLocation(program, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); return [b, data]; });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  return () => { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); for (let i = 0; i < DOTS; i++) { a[i * 4] = now.x[i]; a[i * 4 + 1] = now.y[i]; a[i * 4 + 2] = now.r[i]; a[i * 4 + 3] = now.h[i]; } for (const [b, data] of buffers) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); } gl.uniform3f(view, W, H, ratio); gl.uniform3fv(ground, grounds[active.dataset.plate]); gl.drawArrays(gl.POINTS, 0, DOTS); };
+  return () => { gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); for (let i = 0; i < DOTS; i++) { a[i * 4] = now.x[i]; a[i * 4 + 1] = now.y[i]; a[i * 4 + 2] = now.r[i]; a[i * 4 + 3] = now.h[i]; } for (const [b, data] of buffers) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); } gl.uniform3f(view, W, H, ratio); gl.uniform1f(lamp, cast[name].n / DOTS); gl.uniform1f(glow, active.dataset.plain === undefined ? 2.3 : 1); gl.drawArrays(gl.POINTS, 0, DOTS); };
 }
 function flat() {
   const g = canvas.getContext("2d");
   return () => { g.setTransform(ratio, 0, 0, ratio, 0, 0); g.clearRect(0, 0, W, H); for (let i = 0; i < DOTS; i++) { if (now.r[i] < 0.3 || now.y[i] < -80 || now.y[i] > H + 80) continue; const ink = `rgb(${[0, 1, 2].map((k) => now.c[i * 3 + k] * 255 | 0)})`, ring = now.h[i] > 0.5 && now.h[i] < 1.5, wide = ring ? Math.max(1.5, now.r[i] * 0.24) : 0; g.beginPath(); g.arc(now.x[i], now.y[i], Math.max(0.1, now.r[i] - wide / 2), 0, 7); if (ring) { g.lineWidth = wide; g.strokeStyle = ink; g.stroke(); } else { g.fillStyle = ink; g.fill(); } } };
 }
 
-function fit() { W = canvas.clientWidth; H = canvas.clientHeight; ratio = Math.min(devicePixelRatio || 1, 2.5); canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio); wake(); }
+function fit() { W = canvas.clientWidth; H = canvas.clientHeight; ratio = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio); wake(); }
 
-let scrolled = 0, last = null; const tint = document.querySelector('meta[name="theme-color"]');      // the browser's own bars take the colour of the section
+let scrolled = 0;
 
 /** Move to a plate. The offsets are set so that nothing jumps; the springs do the rest. */
 function go(stage, plate = stage?.dataset.plate) {
@@ -58,12 +58,12 @@ function go(stage, plate = stage?.dataset.plate) {
     if (first) { const a = Math.random() * 6.283, d = Math.max(W, H) * (0.35 + Math.random() * 0.5); was.x[s] = W / 2 + Math.cos(a) * d; was.y[s] = H / 2 + Math.sin(a) * d; }
     const dx = (off.x[s] = calm.matches ? 0 : was.x[s] - tx), dy = (off.y[s] = calm.matches ? 0 : was.y[s] - ty), swing = (0.9 + (s % 7) * 0.16) * (s % 2 ? 1 : 0.55); off.vx[s] = -dy * swing; off.vy[s] = dx * swing;      // a sideways push bends the path
   }
-  if (stage !== last) tint.content = stage.dataset.ground; last = stage; hush(); wake();
+  hush(); wake();
 }
 
 function frame(t) {
   const dt = Math.min(0.032, (t - before) / 1000 || 0.016); before = t; if (!active) { running = false; return; }
-  box = active.getBoundingClientRect(); const { dots, pick } = cast[name], ink = (active.dataset.preview !== undefined ? soft : inks)[name], k = box.width / 1000, ease = calm.matches ? 1 : 1 - Math.exp(-dt * 6.5); let moving = 0;
+  box = active.getBoundingClientRect(); const { dots, pick } = cast[name], ink = active.dataset.preview !== undefined && name === "holocard" ? [[0.95, 0.84, 0.62]] : inks[name], k = box.width / 1000, ease = calm.matches ? 1 : 1 - Math.exp(-dt * 6.5); let moving = 0;
   const shy = pointer && active.dataset.shy !== undefined ? pointer : null;
   for (let s = 0; s < DOTS; s++) {
     const i = pick[s] * 5, tx = box.left + dots[i] * k, ty = box.top + dots[i + 1] * k, q = stiff[s], brake = 1.72 * Math.sqrt(q);
@@ -79,7 +79,7 @@ function wake() { if (!running && active && !document.hidden) { running = true; 
 
 /** The stage in charge is the last one whose top has come well into view. */
 function look() {
-  scrolled = performance.now(); let pick = stages[0]; for (const s of stages) if (s.offsetParent && s.getBoundingClientRect().top < innerHeight * 0.72) pick = s;
+  scrolled = performance.now(); let pick = stages[0]; for (const s of stages) if (s.offsetParent && s.getBoundingClientRect().top < innerHeight * 0.7) pick = s;
   if (pick !== active) go(pick); else wake();
 }
 addEventListener("scroll", look, { passive: true }); new ResizeObserver(() => { fit(); look(); }).observe(canvas); document.addEventListener("visibilitychange", wake);

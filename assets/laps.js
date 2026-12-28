@@ -3,7 +3,7 @@
 const chart = document.getElementById("chart"), say = document.getElementById("say"), again = document.getElementById("again"), reveal = document.getElementById("reveal");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, NS = "http://www.w3.org/2000/svg";
 const tally = { you: 0, model: 0 };
-const open = Object.assign(document.createElement("div"), { className: "open" }), YOU = "#ff6f8b", MODEL = "#5cc3ff", REAL = "#ffe100", GROUND = "#0b0b0a";
+const open = Object.assign(document.createElement("div"), { className: "open" }), YOU = "#ff6f8b", MODEL = "#5cc3ff", REAL = "#ffe100", GROUND = "#12141f";
 let stints = [], turn = 0, s, guess, done, at = -1, view, touched = false;
 
 const clock = (ms) => `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(1).padStart(4, "0")}`;
