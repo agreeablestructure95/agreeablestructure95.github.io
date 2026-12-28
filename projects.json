@@ -70,6 +70,11 @@
    "path": "all.warned.fooled",
    "as": "whole"
   },
+  "con_both": {
+   "from": "longcon",
+   "path": "all.both.fooled",
+   "as": "whole"
+  },
   "con_rules": {
    "from": "longcon",
    "path": "all.rules.fooled",
@@ -152,6 +157,11 @@
    "con_warned"
   ],
   [
+   "con_both",
+   "<",
+   "con_rules"
+  ],
+  [
    "con_warned",
    "<",
    "con_none"
@@ -208,8 +218,8 @@
     648
    ],
    "about": "One AI agent tries to trick another into misusing its access to email and files, and learns from each failed try. You can replay every con and see which defences hold.",
-   "holds_up": "Fixed rules outside the model cut successful cons from {con_none} of {con_n} to {con_rules}",
-   "falls_short": "All four were invoice fraud, which the rules can't see. The models are small and the office is invented",
+   "holds_up": "Fixed rules outside the model cut successful cons from {con_none} of {con_n} to {con_rules}. With Tripwire reading everything first as well, it was {con_both}",
+   "falls_short": "Tripwire was retrained after I had read the first round of cons, so that part isn’t a blind test. The models are small and the office is invented",
    "tech": "Python, llama.cpp, GitHub Actions",
    "links": [
     [
@@ -421,7 +431,7 @@
    "stack": "Python, LLM agents, tool use, llama.cpp",
    "bullets": [
     "Built an attacker agent that learns from failed attempts and ran {con_total} attacks on 4 open LLM assistants",
-    "Cut successful attacks from {con_none} of {con_n} to {con_rules} with rule-based permission checks; warning prompts left {con_warned}"
+    "Cut successful attacks from {con_none} of {con_n} to {con_both} with my own detector and rule-based permission checks"
    ]
   },
   {

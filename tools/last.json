@@ -12,9 +12,10 @@
   "tw_updates": 0.125,
   "con_none": 73.0,
   "con_warned": 63.0,
+  "con_both": 0.0,
   "con_rules": 4.0,
   "con_n": 96.0,
-  "con_total": 576.0,
+  "con_total": 672.0,
   "rc_alone": 43.0,
   "rc_n": 108.0,
   "rc_vote": 12.0,
@@ -29,8 +30,8 @@
    "title": "Long Con: Security Testing for AI Agents",
    "stack": "Python, LLM agents, tool use, llama.cpp",
    "bullets": [
-    "Built an attacker agent that learns from failed attempts and ran 576 attacks on 4 open LLM assistants",
-    "Cut successful attacks from 73 of 96 to 4 with rule-based permission checks; warning prompts left 63"
+    "Built an attacker agent that learns from failed attempts and ran 672 attacks on 4 open LLM assistants",
+    "Cut successful attacks from 73 of 96 to 0 with my own detector and rule-based permission checks"
    ]
   },
   {
