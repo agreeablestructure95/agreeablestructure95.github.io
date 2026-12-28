@@ -31,7 +31,7 @@ const seat = (id) => $(`.dock a[href="#${id}"] .icon`) ?? $(`.dock a[href="#work
 function fly(w, from, back) {
   if (calm.matches || !from) return Promise.resolve(); const a = from.getBoundingClientRect(), b = wide.matches ? w : { x: 0, y: 0, w: innerWidth, h: innerHeight }; if (!a.width) return Promise.resolve();
   const small = { transform: `${at(a.left + a.width / 2 - (b.w * a.width) / b.w / 2, a.top)} scale(${a.width / b.w}, ${a.height / b.h})`, opacity: 0 }, big = { transform: at(b.x, b.y), opacity: 1 };
-  return w.el.animate(back ? [big, small] : [small, { opacity: 1, offset: 0.35 }, big], { duration: back ? 240 : 400, easing: back ? "cubic-bezier(.5, 0, .8, .4)" : OUT }).finished.catch(() => {});
+  return w.el.animate(back ? [big, small] : [small, { opacity: 1, offset: 0.35 }, big], { duration: back ? 150 : 400, easing: OUT }).finished.catch(() => {});
 }
 function open(id, from) {
   const w = wins.get(id); if (!w) return; const el = w.el;
