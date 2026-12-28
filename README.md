@@ -8,11 +8,11 @@ A desktop you can use: windows move, resize, shrink into the dock and run the pr
 
 Each project has a **Test results** tab drawn from its own published results, where every dot is something real: a test video, a con, an outage, an ambulance call. Where a test went wrong the dot is hollow. Point at a dot to see what it is; in Long Con and Root Cause you can open that exact run.
 
-Below the last project is a game: draw a Formula 1 driver's next ten laps and see how you did against my [forecasting model](https://github.com/agreeablestructure95/paceline), which never trained on that season.
+**Draw a Lap**, in the dock, is a game: draw a Formula 1 driver's next ten laps and see how you did against my [forecasting model](https://github.com/agreeablestructure95/paceline), which never trained on that season.
 
 ## How it is built
 
-- `assets/desk.js` is the desktop: windows, dock, menus, the gallery and search (Ctrl or ⌘ K). Everything that moves uses `transform` and `opacity`, so dragging and opening windows never cause a layout. The frosted glass is a small blurred copy of the wallpaper that is moved the opposite way to its window, which costs far less than a live blur.
+- `assets/desk.js` is the desktop: windows, dock, menus, the gallery and search (Ctrl or ⌘ K). Everything that moves uses `transform` and `opacity`, so dragging a window never causes a layout. The frosted glass is a small blurred copy of the wallpaper that is moved the opposite way to its window, which costs far less than a live blur.
 - `assets/dots.js` draws the test results. The dots fly in by a formula of time, so they look the same on any screen, and nothing runs once they land.
 - `tools/halo.c` makes the wallpaper. It traces moonlight through hexagonal ice crystals, some tumbling, some flat, some lying on their side. The ring, the two moon dogs and the line through the moon are where the light lands.
 - `tools/plates.py` turns the projects' published results into the dots.
