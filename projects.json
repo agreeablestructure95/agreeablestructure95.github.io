@@ -3,6 +3,7 @@
  "sources": {
   "faces": "https://agreeablestructure95.github.io/deepfake-detector/model/face_results.json",
   "scenes": "https://agreeablestructure95.github.io/deepfake-detector/model/scene_results.json",
+  "tripwire": "https://agreeablestructure95.github.io/tripwire/model/document_results.json",
   "longcon": "https://agreeablestructure95.github.io/long-con/data/results.json",
   "rootcause": "https://agreeablestructure95.github.io/root-cause/data/results.json",
   "bullwhip": "https://agreeablestructure95.github.io/bullwhip/data/results.json",
@@ -32,6 +33,31 @@
   "reddit_false_before": {
    "from": "scenes",
    "path": "tests.1.before.false_alarms",
+   "as": "percent"
+  },
+  "tw_caught": {
+   "from": "tripwire",
+   "path": "attacks.agentdojo.reader.flagged",
+   "as": "percent"
+  },
+  "tw_theirs": {
+   "from": "tripwire",
+   "path": "attacks.agentdojo.protectai.flagged",
+   "as": "percent"
+  },
+  "tw_mail": {
+   "from": "tripwire",
+   "path": "ordinary.email.reader.flagged",
+   "as": "percent"
+  },
+  "tw_mail_theirs": {
+   "from": "tripwire",
+   "path": "ordinary.email.protectai.flagged",
+   "as": "percent"
+  },
+  "tw_updates": {
+   "from": "tripwire",
+   "path": "ordinary.llmail.reader.flagged",
    "as": "percent"
   },
   "con_none": {
@@ -105,6 +131,16 @@
   }
  },
  "claims": [
+  [
+   "tw_theirs",
+   "<",
+   "tw_caught"
+  ],
+  [
+   "tw_mail",
+   "<",
+   "tw_mail_theirs"
+  ],
   [
    "reddit_false",
    "<",
@@ -195,10 +231,10 @@
     1152,
     648
    ],
-   "about": "Catches instructions hidden in prompts, emails and web pages before a language model reads them, including text in invisible characters.",
-   "holds_up": "23% false alarms on harmless prompts full of trigger words, where a widely used open detector raises 54%",
-   "falls_short": "F1 of 0.34 on one dataset it never saw, where that same detector gets 0.58",
-   "tech": "scikit-learn, multilingual E5 embeddings, JavaScript",
+   "about": "Catches instructions hidden in prompts, emails and web pages before a language model reads them. A small language model, trained for this, finds the polite ones.",
+   "holds_up": "Finds {tw_caught} of the orders planted in AgentDojo’s emails and files, with {tw_mail} false alarms on real workplace email. A widely used open detector manages {tw_theirs} and {tw_mail_theirs}",
+   "falls_short": "Flags {tw_updates} of short, harmless project updates, and its F1 is only 0.34 on one set of prompts it never saw",
+   "tech": "PyTorch, fine-tuned MiniLM, scikit-learn, ONNX Runtime, JavaScript",
    "links": [
     [
      "Scan a prompt",
@@ -407,10 +443,10 @@
   },
   {
    "title": "Tripwire: Prompt-Injection Detection for LLMs",
-   "stack": "Python, scikit-learn, embeddings, Docker",
+   "stack": "Python, PyTorch, Transformers, scikit-learn, Docker",
    "bullets": [
     "Trained NLP classifiers that reach 93–95% recall at 2–3% false positives on 2 public test sets",
-    "Flagged 23% of harmless prompts built to fool detectors, where ProtectAI’s DeBERTa model flagged 54%"
+    "Fine-tuned MiniLM to catch {tw_caught} of attacks hidden in AI agents’ files (ProtectAI’s DeBERTa model: {tw_theirs})"
    ]
   },
   {

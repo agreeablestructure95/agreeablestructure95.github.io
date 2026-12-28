@@ -65,9 +65,9 @@
       <article class="glass">
         <a class="shot" href="https://agreeablestructure95.github.io/tripwire/" tabindex="-1" aria-hidden="true"><img src="assets/tripwire.webp" width="1152" height="648" alt="" loading="lazy"></a>
         <h2><a href="https://agreeablestructure95.github.io/tripwire/">Tripwire</a></h2>
-        <p>Catches instructions hidden in prompts, emails and web pages before a language model reads them, including text in invisible characters.</p>
-        <dl><div><dt>Holds up</dt><dd>23% false alarms on harmless prompts full of trigger words, where a widely used open detector raises 54%</dd></div><div><dt>Falls short</dt><dd>F1 of 0.34 on one dataset it never saw, where that same detector gets 0.58</dd></div></dl>
-        <p class="tech">scikit-learn, multilingual E5 embeddings, JavaScript</p>
+        <p>Catches instructions hidden in prompts, emails and web pages before a language model reads them. A small language model, trained for this, finds the polite ones.</p>
+        <dl><div><dt>Holds up</dt><dd>Finds 85% of the orders planted in AgentDojo’s emails and files, with 3% false alarms on real workplace email. A widely used open detector manages 54% and 17%</dd></div><div><dt>Falls short</dt><dd>Flags 12% of short, harmless project updates, and its F1 is only 0.34 on one set of prompts it never saw</dd></div></dl>
+        <p class="tech">PyTorch, fine-tuned MiniLM, scikit-learn, ONNX Runtime, JavaScript</p>
         <p class="go"><a href="https://agreeablestructure95.github.io/tripwire/">Scan a prompt</a><a href="https://github.com/agreeablestructure95/tripwire">Code</a></p>
       </article>
 

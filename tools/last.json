@@ -5,6 +5,11 @@
   "reddit_auc": 0.8476,
   "reddit_false": 0.0877,
   "reddit_false_before": 0.75,
+  "tw_caught": 0.8488,
+  "tw_theirs": 0.5401,
+  "tw_mail": 0.0301,
+  "tw_mail_theirs": 0.1657,
+  "tw_updates": 0.125,
   "con_none": 73.0,
   "con_warned": 63.0,
   "con_rules": 4.0,
@@ -47,10 +52,10 @@
   },
   {
    "title": "Tripwire: Prompt-Injection Detection for LLMs",
-   "stack": "Python, scikit-learn, embeddings, Docker",
+   "stack": "Python, PyTorch, Transformers, scikit-learn, Docker",
    "bullets": [
     "Trained NLP classifiers that reach 93–95% recall at 2–3% false positives on 2 public test sets",
-    "Flagged 23% of harmless prompts built to fool detectors, where ProtectAI’s DeBERTa model flagged 54%"
+    "Fine-tuned MiniLM to catch 85% of attacks hidden in AI agents’ files (ProtectAI’s DeBERTa model: 54%)"
    ]
   },
   {
