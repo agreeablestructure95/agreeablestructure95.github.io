@@ -25,6 +25,55 @@
   "ct_saved": 11.0,
   "rc_best_team": 43.0
  },
+ "plates": {
+  "opening": {
+   "n": 1320
+  },
+  "unmask": {
+   "real": 345,
+   "fake": 313,
+   "wrong": 63,
+   "n": 658
+  },
+  "longcon": {
+   "n": 384
+  },
+  "tripwire": {
+   "orders": 324,
+   "missed": 49,
+   "mails": 996,
+   "alarms": 30
+  },
+  "rootcause": {
+   "n": 108
+  },
+  "normative": {
+   "n": 577,
+   "found": 277
+  },
+  "codethree": {
+   "n": 935,
+   "urgent": 313
+  },
+  "razorcut": {
+   "n": 500
+  },
+  "bullwhip": {
+   "n": 200,
+   "wanted": 512,
+   "most": 7840
+  },
+  "holocard": {
+   "n": 559
+  },
+  "paceline": {
+   "n": 620,
+   "close": 500
+  },
+  "ending": {
+   "n": 1100
+  }
+ },
  "resume": [
   {
    "title": "Long Con: Security Testing for AI Agents",

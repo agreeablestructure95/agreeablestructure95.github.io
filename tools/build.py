@@ -10,6 +10,8 @@ last known numbers are kept.
 """
 import html, json, operator, os, pathlib, re, subprocess, sys, tempfile, urllib.request
 
+import plates
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORMS = {"percent": lambda v: f"{100 * v:.0f}%", "whole": lambda v: f"{v:.0f}", "two": lambda v: f"{v:.2f}", "three": lambda v: f"{v:.3f}"}
 TAKE = {"min": min, "max": max, "sum": sum, None: lambda vs: vs[0]}
@@ -33,23 +35,34 @@ def facts(data, kept):
             if name not in kept: sys.exit(f"No value for {name}, now or earlier.")
             if f["from"] in pages: print(f"{name}: not where projects.json says it is, kept {kept[name]}")
             values[name] = kept[name]
-    return values
+    return values, pages
 
 def check(claims, values):
     side = lambda x: values[x] if isinstance(x, str) else x
     broken = [c for c in claims if not OPS[c[1]](side(c[0]), side(c[2]) * (c[3] if len(c) > 3 else 1))]
     if broken: sys.exit("\n".join(f"No longer true: {c}. Reword projects.json before publishing." for c in broken))
 
-def card(p):
-    t = lambda s: html.escape(s, quote=False); u = html.escape(p["url"]); src, w, h = p["image"]
-    return f'''      <article class="glass">
-        <a class="shot" href="{u}" tabindex="-1" aria-hidden="true"><img src="assets/{src}" width="{w}" height="{h}" alt="" loading="lazy"></a>
-        <h2><a href="{u}">{t(p["name"])}</a></h2>
-        <p>{t(p["about"])}</p>
+def scene(p, plate):
+    """One project: its name, its plate of dots, and what it does."""
+    t = lambda s: html.escape(s, quote=False); u = html.escape(p["url"]); src, w, h = p["image"]; links = "".join(f'<a href="{html.escape(link)}">{t(text)}</a>' for text, link in p["links"])
+    labels = "".join(f'<span class="label {side}" style="left:{x / 10:g}%;top:{y / 10:g}%">{f"<b>{t(big)}</b>" if big else ""}{t(small)}</span>' for x, y, big, small, side in plate["labels"])
+    return f'''    <section class="scene" id="{p["id"]}" style="--ground:{p["ground"]};--ink:{p["ink"]}">
+      <h3 translate="no"><a href="{u}">{t(p["name"])}</a></h3>
+      <figure>
+        <div class="stage" data-plate="{p["id"]}" data-ground="{p["ground"]}" data-inks="{p["inks"]}"><div class="labels">{labels}</div></div>
+        <figcaption>{t(p["caption"])}</figcaption>
+      </figure>
+      <div class="text">
+        <p class="about">{t(p["about"])}</p>
         <dl><div><dt>Holds up</dt><dd>{t(p["holds_up"])}</dd></div><div><dt>Falls short</dt><dd>{t(p["falls_short"])}</dd></div></dl>
-        <p class="tech">{t(p["tech"])}</p>
-        <p class="go">{"".join(f'<a href="{html.escape(link)}">{t(text)}</a>' for text, link in p["links"])}</p>
-      </article>
+        <p class="tech">Made with {t(p["tech"])}</p>
+        <p class="go">{links}</p>
+        <a class="shot" href="{u}" tabindex="-1" aria-hidden="true"><img src="assets/{src}" width="{w}" height="{h}" alt="" loading="lazy"></a>
+      </div>
+    </section>
+'''
+
+def row(p): return f'''          <li><a href="#{p["id"]}" data-shows="{p["id"]}"><b>{html.escape(p["name"])}</b> <span>{html.escape(p["short"], quote=False)}</span></a></li>
 '''
 
 def fill(node, words):
@@ -72,10 +85,14 @@ def pdf(entries, to, phone=""):
 
 def main():
     data = json.loads((ROOT / "projects.json").read_text("utf8")); last = ROOT / "tools/last.json"; before = json.loads(last.read_text("utf8")) if last.exists() else {}
-    values = facts(data, before.get("facts", {})); check(data["claims"], values); words = {k: FORMS[data["facts"][k]["as"]](v) for k, v in values.items()}
-    page = ROOT / "index.html"; old = page.read_text("utf8"); start, end = "<!-- projects: written by tools/build.py -->\n", "      <!-- /projects -->"
-    a, b = old.index(start) + len(start), old.index(end); page.write_text(old[:a] + "\n".join(card(p) for p in fill(data["projects"], words)) + old[b:], "utf8")
-    entries = fill(data["resume"], words); stamp = {"facts": values, "resume": entries, "layout": (ROOT / "tools/resume.js").read_text("utf8").__len__()}
+    values, pages = facts(data, before.get("facts", {})); check(data["claims"], values); words = {k: FORMS[data["facts"][k]["as"]](v) for k, v in values.items()}
+    counts = plates.draw(pages, ROOT / "assets") if len(pages) == len(data["sources"]) else before["plates"]      # with a project out of reach, the last plates stay
+    words |= {f"pl_{name}_{k}": f"{v:,}" for name, c in counts.items() for k, v in c.items()}; drawn = json.loads((ROOT / "assets/plates.json").read_text("utf8")); projects = fill(data["projects"], words)
+    page = ROOT / "index.html"; text = page.read_text("utf8")
+    for mark, made in (("list", "".join(row(p) for p in projects)), ("projects", "\n".join(scene(p, drawn[p["id"]]) for p in projects))):
+        start, end = f"<!-- {mark}: written by tools/build.py -->\n", f"<!-- /{mark} -->"; x = text.index(start) + len(start); y = text.rindex("\n", 0, text.index(end)) + 1; text = text[:x] + made + text[y:]
+    page.write_text(text, "utf8")
+    entries = fill(data["resume"], words); stamp = {"facts": values, "plates": counts, "resume": entries, "layout": (ROOT / "tools/resume.js").read_text("utf8").__len__()}
     if private := os.environ.get("RESUME_FULL"): pdf(entries, pathlib.Path(private), os.environ["PHONE"])
     if stamp["resume"] != before.get("resume") or stamp["layout"] != before.get("layout"): pdf(entries, ROOT / "assets/Siddharth_Selvan_Resume.pdf"); print("résumé rebuilt")
     last.write_text(json.dumps(stamp, ensure_ascii=False, indent=1) + "\n", "utf8")
