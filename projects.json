@@ -474,7 +474,7 @@
     1152,
     648
    ],
-   "about": "Stop any 2026 race at any lap and it forecasts every driver’s next ten on the same tyres. You can play against it below.",
+   "about": "Stop any 2026 race at any lap and it forecasts every driver’s next ten on the same tyres. You can play against it in Draw a Lap.",
    "holds_up": "Beats “nothing changes” in 21 of 23 races, in a season it never trained on",
    "falls_short": "By 6% overall. Over ten laps, “same as now” is hard to beat",
    "tech": "Python, LightGBM, pandas",

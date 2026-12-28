@@ -42,39 +42,37 @@ def check(claims, values):
     broken = [c for c in claims if not OPS[c[1]](side(c[0]), side(c[2]) * (c[3] if len(c) > 3 else 1))]
     if broken: sys.exit("\n".join(f"No longer true: {c}. Reword projects.json before publishing." for c in broken))
 
-ICON = '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{}"/></svg>'
+HERE = "https://agreeablestructure95.github.io/"      # projects served from here can run inside a window; other sites refuse
+t = lambda text: html.escape(text, quote=False)
+icon = lambda name, size=56: f'<img class="icon" src="assets/icons/{name}.svg" alt="" width="{size}" height="{size}" draggable="false">'
+title = lambda p, tag="b": f'<{tag} class="name n-{p["id"]}" translate="no">{t(p["name"])}</{tag}>'
+shot = lambda p, extra="": f'<img class="shot" src="assets/{p["id"]}.webp" alt="" width="1152" height="648" draggable="false"{extra}>'
 
-def scene(p, plate, k):
-    """One project as a window: its name, its plate of dots, and what it does."""
-    t = lambda s: html.escape(s, quote=False); u = html.escape(p["url"]); src, w, h = p["image"]; name = t(p["name"])
-    runs = p["url"].startswith("https://agreeablestructure95.github.io/")      # the others can't be shown inside another page
-    links = "".join(f'<a href="{html.escape(link)}"{" class=solid" if n == 0 else ""}{" data-run" if n == 0 and runs else ""}>{t(text)}</a>' for n, (text, link) in enumerate(p["links"]))
+def scene(p, plate):
+    """One project as a window: the thing itself, its test results as dots, and a panel about it."""
+    runs = p["url"].startswith(HERE); act, url = p["links"][0]; more = "".join(f'<a href="{html.escape(u)}">{t(text)}</a>' for text, u in p["links"][1:])
     labels = "".join(f'<span class="label {side}" style="left:{x / 10:g}%;top:{y / 10:g}%">{f"<b>{t(big)}</b>" if big else ""}{t(small)}</span>' for x, y, big, small, side in plate["labels"])
-    lights = f'<button class="r" data-fold aria-label="Fold {name}"></button><button class="y" data-fold aria-label="Minimise {name}" tabindex="-1"></button>' + (f'<button class="g" data-run="{u}" aria-label="Run {name} in this window"></button>' if runs else '<span class="g"></span>')
-    return f'''    <section class="win {["left", "right", "over"][k % 3]}" id="{p["id"]}" style="--a:{p["halo"][0]};--b:{p["halo"][1]}" data-halo="{" ".join(p["halo"])}">
-      <div class="glass"></div>
-      <div class="bar"><div class="lights">{lights}</div><h3 translate="no">{name}</h3></div>
-      <div class="body">
-        <figure>
-          <div class="stage" data-plate="{p["id"]}" data-inks="{p["inks"]}"{" data-plain" if p["id"] == "holocard" else ""}><div class="labels">{labels}</div></div>
-          <figcaption>{t(p["caption"])}</figcaption>
-        </figure>
-        <div class="text">
-          <p class="title">{ICON.format(p["id"])}<b translate="no">{name}</b><span>{t(p["short"])}</span></p>
-          <p class="about">{t(p["about"])}</p>
-          <dl><div class="up"><dt>Holds up</dt><dd>{t(p["holds_up"])}</dd></div><div class="down"><dt>Falls short</dt><dd>{t(p["falls_short"])}</dd></div></dl>
-          <p class="go">{links}</p>
-          <p class="tech">{t(p["tech"])}</p>
+    return f'''    <section class="win app" id="{p["id"]}" aria-labelledby="{p["id"]}-name">
+      <i class="back"></i>
+      <div class="bar"><div class="lights"></div><h2 id="{p["id"]}-name" translate="no">{t(p["name"])}</h2><div class="tabs"><button type="button" data-tab="app" aria-pressed="true">{"App" if runs else "Picture"}</button><button type="button" data-tab="test" aria-pressed="false">{"QR code" if p["id"] == "holocard" else "Test results"}</button></div></div>
+      <div class="split">
+        <div class="show" data-now="app">
+          <a class="live" href="{html.escape(url)}"{" data-live" if runs else ""} aria-label="{t(p["name"])}: {t(act)}">{shot(p, ' loading="lazy"')}</a>
+          <figure class="test"><div class="stage" data-plate="{p["id"]}" data-inks="{p["inks"]}"><canvas aria-hidden="true"></canvas><div class="labels">{labels}</div></div><figcaption>{t(p["caption"])}</figcaption></figure>
+        </div>
+        <div class="info">
+          {title(p)}
+          <p>{t(p["about"])}</p>
+          <p class="do"><a class="push" href="{html.escape(url)}">{t(act)}</a>{more}</p>
+          <dl><dt>How it did</dt><dd>{t(p["holds_up"])}.</dd><dt>Where it falls short</dt><dd>{t(p["falls_short"])}.</dd><dt>Made with</dt><dd>{t(p["tech"])}</dd></dl>
         </div>
       </div>
     </section>
 '''
 
-def row(p, k): return f'''          <li><a href="#{p["id"]}" data-shows="{p["id"]}">{ICON.format(p["id"])}<b translate="no">{html.escape(p["name"])}</b><span>{html.escape(p["short"], quote=False)}</span></a></li>
-'''
-
-def tile(p, k): return f'''      <a href="#{p["id"]}" data-for="{p["id"]}">{ICON.format(p["id"])}<span translate="no">{html.escape(p["name"])}</span></a>
-'''
+def tile(p): return f'      <a href="#{p["id"]}">{icon(p["id"])}<span translate="no">{t(p["name"])}</span></a>\n'
+def thumb(p): return f'          <a href="#{p["id"]}" data-pick="{p["id"]}" aria-label="{t(p["name"])}: {t(p["short"])}">{shot(p)}</a>\n'
+def entry(p): return f'          <a href="#{p["id"]}">{icon(p["id"], 22)}<b translate="no">{t(p["name"])}</b><span>{t(p["short"])}</span></a>\n'
 
 def fill(node, words):
     if isinstance(node, str): return re.sub(r"\{(\w+)\}", lambda m: words[m[1]], node)
@@ -100,8 +98,10 @@ def main():
     counts = plates.draw(pages, ROOT / "assets") if len(pages) == len(data["sources"]) else before["plates"]      # with a project out of reach, the last plates stay
     words |= {f"pl_{name}_{k}": f"{v:,}" for name, c in counts.items() for k, v in c.items()}; drawn = json.loads((ROOT / "assets/plates.json").read_text("utf8")); projects = fill(data["projects"], words)
     page = ROOT / "index.html"; text = page.read_text("utf8")
-    for mark, made in (("list", "".join(row(p, k) for k, p in enumerate(projects))), ("dock", "".join(tile(p, k) for k, p in enumerate(projects))), ("projects", "\n".join(scene(p, drawn[p["id"]], k) for k, p in enumerate(projects)))):
-        start, end = f"<!-- {mark}: written by tools/build.py -->\n", f"<!-- /{mark} -->"; x = text.index(start) + len(start); y = text.rindex("\n", 0, text.index(end)) + 1; text = text[:x] + made + text[y:]
+    made = {"menu": map(entry, projects), "dock": map(tile, projects), "thumbs": map(thumb, projects), "projects": (scene(p, drawn[p["id"]]) for p in projects)}
+    for mark, parts in made.items():
+        parts = "".join(parts)
+        start, end = f"<!-- {mark}: written by tools/build.py -->\n", f"<!-- /{mark} -->"; x = text.index(start) + len(start); y = text.rindex("\n", 0, text.index(end)) + 1; text = text[:x] + parts + text[y:]
     page.write_text(text, "utf8")
     entries = fill(data["resume"], words); stamp = {"facts": values, "plates": counts, "resume": entries, "layout": (ROOT / "tools/resume.js").read_text("utf8").__len__()}
     if private := os.environ.get("RESUME_FULL"): pdf(entries, pathlib.Path(private), os.environ["PHONE"])

@@ -1,8 +1,10 @@
-Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+Alegreya Sans, and the names of the ten projects each in its own typeface (cut down to the letters of the name). All are under the SIL Open Font License 1.1.
+
+Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -91,3 +93,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Unmask: Sofia Sans Extra Condensed. Long Con: Bangers. Tripwire: Istok Web. Root Cause: Hammersmith One. Normative: IBM Plex Sans. Code Three: Overpass. Razorcut: Barlow Semi Condensed. Bullwhip: Lilita One. HoloCard: Libre Baskerville. Paceline: B612.
