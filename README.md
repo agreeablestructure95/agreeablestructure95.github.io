@@ -2,7 +2,7 @@
 
 My portfolio: [agreeablestructure95.github.io](https://agreeablestructure95.github.io/).
 
-![A lift with a brass gate. Through its door, a red neon sign on a rooftop reads Siddharth T. Selvan, under a moon with a ring of light round it.](assets/share.jpg)
+![Inside a lift. Through its door, a red neon sign on a rooftop reads Siddharth T. Selvan, under a moon with a ring of light round it.](assets/share.jpg)
 
 The page is a lift. You start on the roof and ride down through ten floors, one for each project. Every floor is the inside of its project: an ultraviolet lab, a comic, airport security, an underground map. At the bottom are the lobby, where you can reach me, and the basement, where there is a game.
 
@@ -12,7 +12,7 @@ Each floor has a short demo that plays by itself and says what is happening. The
 
 ## How it is built
 
-- `assets/lift.js` is the ride. The page scrolls as any page does. Only the gate, the needle over the door and the floor number move with it, all by `transform`, which takes under a millisecond a frame. Nothing runs while you stand still.
+- `assets/lift.js` is the ride. The page scrolls as any page does. Only the needle over the door and the floor number move with it, all by `transform`, which takes under a millisecond a frame. Nothing runs while you stand still.
 - The demos are lists of captions. The picture follows the caption through CSS classes, so you can press any caption to jump to it, and **Stop the demos** in the lift stops them all. They start stopped for anyone who has asked their device for less motion.
 - `tools/floors/` holds the ten scenes. Two draw on a canvas (`assets/scenes.js`); the rest are HTML and CSS.
 - A floor is laid out, and its typeface fetched, only as you get near it.

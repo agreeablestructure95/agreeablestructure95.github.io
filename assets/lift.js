@@ -1,8 +1,8 @@
 // The lift. Scrolling is the ride: the page scrolls as any page does, and the car stays put around it.
-// Per frame only three things move, all by transform: the gate, the needle and the reel. Nothing runs while you stand still.
+// Per frame only two things move, both by transform: the needle and the reel. Nothing runs while you stand still.
 const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), root = document.documentElement, floors = $$(".floor"), signs = floors.map((f) => f.dataset.sign), rooms = floors.map((f) => $(".room", f));
-const gate = $(".gate"), needle = $(".needle"), reel = $(".reel"), links = new Map($$(".panel a").map((a) => [a.hash.slice(1), a])), openPanel = $(".floors"), panel = $(".panel");
+const needle = $(".needle"), reel = $(".reel"), links = new Map($$(".panel a").map((a) => [a.hash.slice(1), a])), openPanel = $(".floors"), panel = $(".panel");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), SWEEP = 150;
 
 reel.replaceChildren(...signs.map((s) => Object.assign(document.createElement("b"), { textContent: s })));
@@ -19,20 +19,19 @@ function paint() {
   // the needle rests on a floor and swings as the gap between two floors goes by
   const near = gaps.reduce((a, g) => (Math.abs(g - mid) < Math.abs(a) ? g - mid : a), 1e9), swing = clamp(1 - Math.abs(near) / (high * 0.5)) / 2, at = clamp(near > 0 ? i + swing : i - swing, 0, floors.length - 1);
   needle.style.transform = `rotate(${(at / (floors.length - 1)) * SWEEP - SWEEP / 2}deg)`; reel.style.transform = `translateY(${-at * (100 / floors.length)}%)`;
-  if (!calm.matches) { const shut = riding ? 1 : clamp((1 - Math.abs(near) / (high * 0.34)) * 1.5); gate.style.transform = `scaleX(${(0.012 + 0.988 * shut * shut * (3 - 2 * shut)).toFixed(4)})`; }
   if (i !== here) { links.get(floors[here]?.id)?.removeAttribute("aria-current"); here = i; links.get(floors[i].id)?.setAttribute("aria-current", "true"); $("i", openPanel).textContent = signs[i]; if (!riding) ding(); }
 }
 const ask = () => { asked ||= requestAnimationFrame(paint); };
 addEventListener("scroll", ask, { passive: true }); addEventListener("resize", measure); new ResizeObserver(measure).observe($("main"));
 
-/* pressing a button: the gate shuts, the car goes, the gate opens. Touch or scroll at any time to take over. */
+/* pressing a button: the doors shut, the car goes, the doors open. Touch or scroll at any time to take over. */
 function ride(to, push = true) {
   const f = document.getElementById(to), n = floors.indexOf(f); if (n < 0) return; panelOpen(false); if (push && location.hash !== "#" + to) history.pushState(null, "", "#" + to);
   const land = () => { $("h1, h2", f).focus({ preventScroll: true }); }, goal = () => rooms[n].getBoundingClientRect().top + scrollY - top;
   if (calm.matches) { scrollTo({ top: goal(), behavior: "instant" }); return land(); }
-  const from = scrollY, gone = Math.abs(goal() - from); if (gone < 4) return land(); const id = ++ride.id, shut = gone > high * 0.6, wait = shut ? 260 : 0, time = clamp(500 + gone * 0.16, 500, 2300), t0 = performance.now();
-  riding = 1; gate.classList.toggle("slam", shut); root.classList.add("riding"); if (shut) paint();
-  const stop = () => { ride.id++; done(); }, done = () => { riding = 0; root.classList.remove("riding"); gate.classList.add("slam"); paint(); setTimeout(() => !riding && gate.classList.remove("slam"), 420); for (const e of ["wheel", "touchstart", "keydown"]) removeEventListener(e, stop); };
+  const from = scrollY, gone = Math.abs(goal() - from); if (gone < 4) return land(); const id = ++ride.id, shut = gone > high * 0.6, wait = shut ? 340 : 0, time = clamp(500 + gone * 0.12, 500, 1700), t0 = performance.now();
+  riding = 1; root.classList.toggle("riding", shut);
+  const stop = () => { ride.id++; done(); }, done = () => { riding = 0; root.classList.remove("riding"); paint(); for (const e of ["wheel", "touchstart", "keydown"]) removeEventListener(e, stop); };
   for (const e of ["wheel", "touchstart", "keydown"]) addEventListener(e, stop, { passive: true });
   (function go(now) { if (id !== ride.id) return; const t = clamp((now - t0 - wait) / time), e = t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2; scrollTo({ top: from + (goal() - from) * e, behavior: "instant" }); if (t < 1) requestAnimationFrame(go); else { done(); ding(); land(); } })(t0);
 }
@@ -67,7 +66,7 @@ setStop(halted); stop.addEventListener("click", () => { setStop(!halted); keep("
 const watch = new IntersectionObserver((es) => es.forEach((e) => { const on = e.isIntersecting; on ? seen.add(e.target) : seen.delete(e.target); e.target.classList.toggle("seen", on); made.get(e.target).run(); }), { threshold: 0.3 }); demos.forEach((d) => watch.observe(d));
 
 /* two floors draw on a canvas, and the game loads when the basement is near */
-const soon = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; soon.unobserve(e.target); if (e.target.id === "laps") import("./laps.js"); else import("./scenes.js").then(async (m) => { const d = e.target.closest(".demo"), f = await m[e.target.dataset.draw](e.target, () => d.classList.contains("seen") && !halted); art.set(d, f); f(made.get(d).at, calm.matches || halted); }); }), { rootMargin: "120%" });
+const soon = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; soon.unobserve(e.target); if (e.target.id === "laps") import("./laps.js"); else import("./scenes.js?v=5").then(async (m) => { const d = e.target.closest(".demo"), f = await m[e.target.dataset.draw](e.target, () => d.classList.contains("seen") && !halted); art.set(d, f); f(made.get(d).at, calm.matches || halted); }); }), { rootMargin: "120%" });
 $$("canvas[data-draw], #laps").forEach((c) => soon.observe(c));
 
 measure(); document.fonts.ready.then(measure); const old = { "#about": "#roof", "#work": "#unmask", "#background": "#lobby" }[location.hash]; if (old) history.replaceState(null, "", old);      // addresses from the last design

@@ -21,7 +21,7 @@ export async function city(cv, live) {
       const full = 3600, t = step === 1 ? clamp((ms - 900) / full) : 1; go(d.nearest, "#8fb7ff", step === 3 ? 1 : t); if (step > 1) go(d.learned, "#e4ff2e", step === 3 ? 1 : clamp(ms / (full * (d.learned[2] / d.nearest[2])))); g.globalAlpha = 1;
     }
   }
-  const long = [4300, 5200, 5200, 1500]; function tick(now) { const ms = now - since; if (still || ms > long[step] || !live()) { run = 0; paint(1e9 * 1300); return; } paint(ms); run = requestAnimationFrame(tick); }
+  const long = [4300, 5200, 5200, 1500]; function tick(now) { const ms = Math.max(0, now - since); if (still || ms > long[step] || !live()) { run = 0; paint(1e9 * 1300); return; } paint(ms); run = requestAnimationFrame(tick); }
   fit(); return (s, quiet) => { step = s; still = quiet; since = performance.now(); if (quiet) paint(1e9 * 1300); else if (!run) run = requestAnimationFrame(tick); };
 }
 
@@ -42,7 +42,7 @@ export function chain(cv, live) {
     });
   }
   function tick(now) {
-    const dt = Math.min(50, now - before); before = now; if (week < to[step] - 1) week = Math.min(to[step] - 1, week + dt / (4300 / (to[step] - from[step]))); let moving = week < to[step] - 1; const w = Math.floor(week);
+    const dt = Math.min(50, Math.max(0, now - before)); before = now; if (week < to[step] - 1) week = Math.min(to[step] - 1, week + dt / (4300 / (to[step] - from[step]))); let moving = week < to[step] - 1; const w = Math.floor(week);
     rows.forEach((v, i) => { const d = v[w] - h[i]; h[i] += d * (1 - Math.exp(-dt / 90)); if (Math.abs(d) > 0.6) moving = true; else h[i] = v[w]; }); label.textContent = w + 1; paint(); run = moving && live() && !still ? requestAnimationFrame(tick) : 0;
   }
   fit(); return (s, quiet) => { step = s; still = quiet; week = quiet ? [8, 13, 20, 39][s] : from[s]; if (quiet) { rows.forEach((v, i) => (h[i] = v[week])); label.textContent = week + 1; paint(); } else { before = performance.now(); if (!run) run = requestAnimationFrame(tick); } };
