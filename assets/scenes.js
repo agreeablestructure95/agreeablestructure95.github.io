@@ -1,4 +1,4 @@
-// The two floors that draw on a canvas: a night map of New York, and boxes piling up along a supply chain.
+// The two demos that draw on a canvas: a night map of New York, and boxes piling up along a supply chain.
 const DPR = () => Math.min(devicePixelRatio || 1, 2), ease = (t) => 1 - (1 - t) ** 3, clamp = (v) => Math.min(1, Math.max(0, v));
 function sheet(cv, draw) { const g = cv.getContext("2d"), fit = () => { const k = DPR(), w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k); if (w && (w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; draw(); } }; new ResizeObserver(fit).observe(cv); return [g, fit]; }
 

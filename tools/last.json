@@ -79,7 +79,7 @@
  },
  "resume": [
   {
-   "title": "Long Con: Security Testing for AI Agents",
+   "title": "The Long Con: Security Testing for AI Agents",
    "stack": "Python, LLM agents, tool use, llama.cpp",
    "bullets": [
     "Built an attacker agent that learns from failed attempts and ran 672 attacks on 4 open LLM assistants",
