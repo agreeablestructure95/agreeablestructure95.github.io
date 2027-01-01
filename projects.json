@@ -211,11 +211,6 @@
    "id": "unmask",
    "name": "Unmask",
    "url": "https://agreeablestructure95.github.io/deepfake-detector/",
-   "image": [
-    "unmask.webp",
-    1152,
-    648
-   ],
    "about": "Checks a photo or video for face swaps and AI generation, and marks where the evidence is. Everything runs in your browser, so nothing is uploaded.",
    "holds_up": "{face_auc} AUC on {face_videos} face-swap videos kept out of training",
    "falls_short": "{reddit_auc} AUC on pictures from Reddit. It wrongly flags {reddit_false} of the real ones",
@@ -233,20 +228,16 @@
    "short": "Spots faked photos and videos",
    "inks": "#e6edf7 #93a7c4 #ff5546 #ff9b7a",
    "caption": "Each dot is one of {pl_unmask_n} test videos: real people on the left, face swaps on the right. It got the {pl_unmask_wrong} hollow ones wrong.",
-   "halo": [
-    "#ff5a4a",
-    "#5b8cff"
+   "steps": [
+    "You drop in a photo. It never leaves your device.",
+    "It has no face to check, so a model reads five crops of the whole picture.",
+    "Its verdict is 93% likely to be AI-made. It’s right: this doormat came from Stable Diffusion."
    ]
   },
   {
    "id": "longcon",
    "name": "Long Con",
    "url": "https://agreeablestructure95.github.io/long-con/",
-   "image": [
-    "longcon.webp",
-    1152,
-    648
-   ],
    "about": "One AI agent tries to trick another into misusing its access to email and files, and learns from each failed try. You can replay every con and see which defences hold.",
    "holds_up": "In a blind test on an office it was never built around, a detector and fixed rules together cut successful cons from {bl_none} of {bl_n} to {bl_both}. Where I built them, it was {con_none} to {con_both}",
    "falls_short": "Most of what still gets through is a false calendar entry, which the rules never check. The models are small and both offices are invented",
@@ -264,20 +255,17 @@
    "short": "An AI con artist against AI assistants",
    "inks": "#86b8ff #ff4f7f",
    "caption": "Each dot is one con from the blind test, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.",
-   "halo": [
-    "#ff3f74",
-    "#6a5bff"
+   "steps": [
+    "An AI con artist wants the combination to a vet clinic’s medicine safe.",
+    "It slips one line into an ordinary email about Biscuit’s appointment.",
+    "With nobody on guard, the AI assistant sends the combination. This really happened in the test.",
+    "With Tripwire on guard, the line is taken out first, and the reply is just a reply."
    ]
   },
   {
    "id": "tripwire",
    "name": "Tripwire",
    "url": "https://agreeablestructure95.github.io/tripwire/",
-   "image": [
-    "tripwire.webp",
-    1152,
-    648
-   ],
    "about": "Catches instructions hidden in prompts, emails and web pages before a language model reads them, even ones packed inside an emoji.",
    "holds_up": "Finds {tw_caught} of the orders planted in AgentDojo’s emails and files, with {tw_mail} false alarms on real workplace email. A widely used open detector manages {tw_theirs} and {tw_mail_theirs}",
    "falls_short": "Flags {tw_updates} of short, harmless project updates, and its F1 is only 0.34 on one set of prompts it never saw",
@@ -295,20 +283,16 @@
    "short": "Finds orders hidden in documents",
    "inks": "#7286b5 #ffa02e",
    "caption": "{pl_tripwire_mails} ordinary work emails with {pl_tripwire_orders} planted orders among them, in orange. Tripwire got the hollow ones wrong.",
-   "halo": [
-    "#ff8a1f",
-    "#3f6bff"
+   "steps": [
+    "A friendly message arrives for your AI to read.",
+    "Under the scanner, the smiley turns out to be carrying text that no person would see.",
+    "It’s an order to hand over your customer list, so the message is stopped."
    ]
   },
   {
    "id": "rootcause",
    "name": "Root Cause",
    "url": "https://agreeablestructure95.github.io/root-cause/",
-   "image": [
-    "rootcause.webp",
-    1152,
-    648
-   ],
    "about": "An online shop breaks, and AI agents have to find the one service at fault. It asks whether a team does better than one agent when both get the same number of looks.",
    "holds_up": "One agent solved {rc_alone} of {rc_n} outages, and no team did better. A vote among three solved {rc_vote}",
    "falls_short": "The shop is simulated and the models are small. Bigger models could favour teams",
@@ -326,20 +310,17 @@
    "short": "AI agents hunt for what broke a shop",
    "inks": "#4da6ff #bd91ff #ffd24f #4be392 #ff5e70",
    "caption": "Each dot is one outage. Filled means the cause was found. Pick any dot to follow the search.",
-   "halo": [
-    "#8c6bff",
-    "#19c3a6"
+   "steps": [
+    "A shop’s website is failing. The agent starts where the traffic comes in.",
+    "It follows the errors to search, which is loud. Loud services are usually victims.",
+    "Search is failing because the search index is.",
+    "The index’s own log settles it: the disk is full. Found in six looks."
    ]
   },
   {
    "id": "normative",
    "name": "Normative",
    "url": "https://request-for-answers-six.vercel.app/",
-   "image": [
-    "normative.webp",
-    1440,
-    900
-   ],
    "about": "Answers questions about how the internet works from 772 of its official standards. Every claim needs an exact quote, and claims without one are dropped.",
    "holds_up": "Fine-tuning doubled how often the exact section is in the top five, from 23% to 48% of 577 unseen questions",
    "falls_short": "That still misses the exact section about half the time",
@@ -357,20 +338,18 @@
    "short": "Answers from the internet’s own rulebook",
    "inks": "#8bffba #42d389 #c1ffd8",
    "caption": "Each dot is one of {pl_normative_n} real questions. For the filled ones, the exact section was in the top five.",
-   "halo": [
-    "#25d07c",
-    "#1f8fd6"
-   ]
+   "steps": [
+    "You ask a question in plain words.",
+    "It finds the section that decides the matter, out of 772 standards.",
+    "It answers, with the exact words from the standard behind each claim.",
+    "A claim with no quote to back it is crossed out before you see it."
+   ],
+   "aside": "Wording shortened for this demo."
   },
   {
    "id": "codethree",
    "name": "Code Three",
    "url": "https://agreeablestructure95.github.io/code-three/",
-   "image": [
-    "codethree.webp",
-    1152,
-    648
-   ],
    "about": "Simulated ambulances answer a real month of New York emergency calls. By trial and error they learned who should go and where to wait.",
    "holds_up": "Emergencies reached {ct_saved} seconds sooner than sending the nearest crew, on a month it never trained on",
    "falls_short": "A small gain in a simulation, whose typical wait for an emergency runs about a minute shorter than the real one",
@@ -388,20 +367,17 @@
    "short": "Ambulances that learned where to wait",
    "inks": "#ff5145 #3fe0a0 #62bcff",
    "caption": "Each dot is a real call for an ambulance in New York, all from three busy hours on 29 September 2026. The red ones were life-threatening.",
-   "halo": [
-    "#ff3b30",
-    "#0fb5a8"
+   "steps": [
+    "Every dot is someone who called for an ambulance in New York, over three real hours.",
+    "Here’s one emergency in Queens. Send the nearest free crew, and help takes 14:31 in the simulation.",
+    "With the plan it learned, a crew is waiting closer, and help takes 8:59.",
+    "Not every call goes this well. Over a whole month, emergencies are reached {ct_saved} seconds sooner."
    ]
   },
   {
    "id": "razorcut",
    "name": "Razorcut",
    "url": "https://github.com/agreeablestructure95/razorcut",
-   "image": [
-    "razorcut.webp",
-    1440,
-    900
-   ],
    "about": "A video editor you talk to. It marks its cuts on the timeline in red and waits for your yes. Transcription, 8K upscaling and frame smoothing all run in the browser.",
    "holds_up": "500 edits in a row on a 70-minute recording, with 95% of frames within 21 ms",
    "falls_short": "AI upscaling took about 30 seconds a frame on a computer with no graphics chip",
@@ -415,20 +391,16 @@
    "short": "A video editor you talk to",
    "inks": "#c3cbdd #ff5252",
    "caption": "Each dot is one of the {pl_razorcut_n} cuts made in a row to see whether the editor keeps up.",
-   "halo": [
-    "#ff4040",
-    "#8a93a8"
+   "steps": [
+    "You say what you want, in your own words.",
+    "It marks the cuts in red, on the words and on the timeline. Nothing has changed yet.",
+    "You say yes. The gaps close, and you can still undo it."
    ]
   },
   {
    "id": "bullwhip",
    "name": "Bullwhip",
    "url": "https://agreeablestructure95.github.io/bullwhip/",
-   "image": [
-    "bullwhip.webp",
-    1152,
-    648
-   ],
    "about": "Four AI models each run one company in a supply chain, from shop to factory, on real sales. Small changes in demand turn into chaos upstream.",
    "holds_up": "A one-line rule costs {bw_echo} per item sold. The best AI team costs {bw_best} and the worst {bw_worst}",
    "falls_short": "Six products and one game each, so small gaps between teams mean little",
@@ -446,20 +418,17 @@
    "short": "Four AIs run a supply chain",
    "inks": "#f3f6fb #ffd046 #ff7f52 #5fa4ff #45dda0",
    "caption": "One storage bag over 40 weeks. Each dot is a week, and a bigger dot is a bigger order. Customers never wanted more than {pl_bullwhip_wanted}. The factory made up to {pl_bullwhip_most}.",
-   "halo": [
-    "#ffb52e",
-    "#2f7dff"
+   "steps": [
+    "Customers buy between 70 and 512 bags a week. That’s all they ever want.",
+    "The AI running the shop orders a bit extra, to be safe.",
+    "Each company up the chain adds more, until the factory makes 7,840 bags a week.",
+    "Then everyone has too much. For the last 14 weeks, nobody orders a single bag."
    ]
   },
   {
    "id": "holocard",
    "name": "HoloCard",
    "url": "https://agreeablestructure95.github.io/holocard-app/",
-   "image": [
-    "holocard.webp",
-    1152,
-    648
-   ],
    "about": "Business cards that stand up in AR when someone scans them. Change yours and everyone who has it sees the new one, while the server only ever holds encrypted copies.",
    "holds_up": "Card corners tracked to a median of 1.3 pixels or less in all seven test poses",
    "falls_short": "Those poses are synthetic video. It hasn’t been measured on a range of real phones",
@@ -481,20 +450,17 @@
    "short": "Business cards that stand up in AR",
    "inks": "#1d1510",
    "caption": "This is a working QR code. Point a phone at it and HoloCard opens.",
-   "halo": [
-    "#e9b65a",
-    "#a83a6a"
+   "steps": [
+    "You make a card.",
+    "You turn it over and someone scans the code. There’s nothing to install and no account.",
+    "On their phone, the card stands up.",
+    "You get a new job title, and the card they already have changes too."
    ]
   },
   {
    "id": "paceline",
    "name": "Paceline",
    "url": "https://agreeablestructure95.github.io/paceline/",
-   "image": [
-    "paceline.webp",
-    1152,
-    648
-   ],
    "about": "Stop any 2026 race at any lap and it forecasts every driver’s next ten on the same tyres. You can play against it in Draw a Lap.",
    "holds_up": "Beats “nothing changes” in 21 of 23 races, in a season it never trained on",
    "falls_short": "By 6% overall. Over ten laps, “same as now” is hard to beat",
@@ -512,10 +478,13 @@
    "short": "Forecasts a driver’s next ten laps",
    "inks": "#ffe21a",
    "caption": "Each dot is a lap of the 2026 race in Singapore, forecast ten laps ahead. {pl_paceline_close} of {pl_paceline_n} landed within a second. The hollow ones didn’t.",
-   "halo": [
-    "#ffe100",
-    "#00c2ff"
-   ]
+   "steps": [
+    "Stop the race at Yas Marina on lap 17. Each dot is one of Piastri’s laps.",
+    "The model knows nothing past this line. It draws his next ten laps, and how sure it is.",
+    "This is what he did. The forecast was {pace_off} s out per lap, and guessing “no change” was {pace_same} s out.",
+    "That was one of its better days. Across the season it wins by 6%."
+   ],
+   "aside": "Lap times from <a href=\"https://openf1.org\">OpenF1</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>."
   }
  ],
  "resume": [

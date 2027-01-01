@@ -1,6 +1,23 @@
-Alegreya Sans, and the names of the ten projects each in its own typeface (cut down to the letters of the name). All are under the SIL Open Font License 1.1.
+The lift uses Archivo and Bungee. Each floor uses its project's own typeface: Sofia Sans, Bangers and Comic Neue, Istok Web, Hammersmith One and Cabin, IBM Plex, Overpass, Barlow, Lilita One and Fredoka, Libre Baskerville, and B612. All are cut down to the letters this page needs, and all are under the SIL Open Font License 1.1.
+archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+b612: Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
+bangers: Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+barlow-semi-condensed: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+bungee-inline: Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+bungee: Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+cabin: Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin.git)
+comic-neue: Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+courier-prime: Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
+fredoka: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+hammersmith-one: Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+ibm-plex-mono: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+ibm-plex-sans: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+istok-web: Copyright (c) 2008-2012, 2014, Andrey V. Panov (panov@canopus.iacp.dvo.ru),
+libre-baskerville: Copyright 2012 The Libre Baskerville Project Authors (https://github.com/impallari/Libre-Baskerville) with Reserved Font Name Libre Baskerville.
+lilita-one: Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz),
+overpass: Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
+sofia-sans-semi-condensed: Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
 
-Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -42,37 +42,58 @@ def check(claims, values):
     broken = [c for c in claims if not OPS[c[1]](side(c[0]), side(c[2]) * (c[3] if len(c) > 3 else 1))]
     if broken: sys.exit("\n".join(f"No longer true: {c}. Reword projects.json before publishing." for c in broken))
 
-HERE = "https://agreeablestructure95.github.io/"      # projects served from here can run inside a window; other sites refuse
 t = lambda text: html.escape(text, quote=False)
-icon = lambda name, size=56: f'<img class="icon" src="assets/icons/{name}.svg" alt="" width="{size}" height="{size}" draggable="false">'
-title = lambda p, tag="b": f'<{tag} class="name n-{p["id"]}" translate="no">{t(p["name"])}</{tag}>'
-shot = lambda p, extra="": f'<img class="shot" src="assets/{p["id"]}.webp" alt="" width="1152" height="648" draggable="false"{extra}>'
+FLOORS = ROOT / "tools/floors"
 
-def scene(p, plate):
-    """One project as a window: the thing itself, its test results as dots, and a panel about it."""
-    runs = p["url"].startswith(HERE); act, url = p["links"][0]; more = "".join(f'<a href="{html.escape(u)}">{t(text)}</a>' for text, u in p["links"][1:])
+def trace():
+    """Floor 1: a real stretch of laps with the forecast made at its end. Returns the drawing and how far out the forecast was."""
+    s = next(s for s in json.loads((ROOT / "assets/stints.json").read_text("utf8")) if (s["d"], s["r"]) == ("Piastri", "Yas Marina")); n = len(s["h"]); every = s["h"] + s["a"] + s["lo"] + s["hi"]; low, high = min(every) - 150, max(every) + 150
+    X = lambda i: 52 + i * (496 / (n + 9)); Y = lambda v: 20 + (high - v) / (high - low) * 320; at = lambda vs, k=0: " ".join(f"{X(k + i):.1f},{Y(v):.1f}" for i, v in enumerate(vs)); clock = lambda v: f"{v // 60000}:{v % 60000 / 1000:04.1f}"
+    grid = "".join(f'<path d="M46 {Y(v):.1f}H556"/><text x="40" y="{Y(v) + 5:.1f}" text-anchor="end">{clock(v)}</text>' for v in range((low // 500 + 1) * 500, high, 500)); last = s["h"][-1]
+    dots = lambda vs, k, name: "".join(f'<circle class="{name}" style="--i:{i}" cx="{X(k + i):.1f}" cy="{Y(v):.1f}" r="5.5"/>' for i, v in enumerate(vs)); cut = X(n - 1)
+    drawn = f'''<svg viewBox="0 0 560 390" role="img" aria-label="Piastri’s lap times at Yas Marina up to lap {s['l']}, the forecast for the next ten laps, and what happened."><g class="grid">{grid}</g>
+<polygon class="fan" points="{at([last] + s['hi'], n - 1)} {' '.join(reversed(at([last] + s['lo'], n - 1).split()))}"/><path class="stop" d="M{cut:.1f} 12V346"/><text class="lap" x="{cut:.1f}" y="372" text-anchor="middle">Lap {s['l']}</text><text class="lap dim" x="{X(n + 9):.1f}" y="372" text-anchor="end">Lap {s['l'] + 10}</text>
+<polyline class="guess" pathLength="1" points="{at([last] + s['p'], n - 1)}"/>{dots(s['h'], 0, "was")}{dots(s['a'], n, "did")}</svg>
+<p class="key"><span class="k1">Driven</span><span class="k2">Forecast</span><span class="k3">What happened</span></p>'''
+    off = lambda line: sum(abs(x - y) for x, y in zip(line, s["a"])) / 10000
+    return drawn, off(s["p"]), off([last] * 10)
+
+def scene(p, live):
+    """The moving picture on a floor, from tools/floors, with its real data filled in."""
+    text = (FLOORS / f"{p['id']}.html").read_text("utf8").strip()
+    if p["id"] == "paceline": text = text.replace("TRACE", trace()[0])
+    if p["id"] == "holocard": text = text.replace("QR", "".join(f"M{x} {y}h1v1h-1z" for y, row in enumerate(json.loads((ROOT / "tools/plates/qr.json").read_text())) for x, v in enumerate(row) if v))
+    if p["id"] == "bullwhip":
+        g = live["bw_game"][4]; text = text.replace("WEEKS", html.escape(json.dumps([g["demand"]] + [g["seats"][s]["ordered"] for s in ("shop", "warehouse", "distributor", "factory")], separators=(",", ":"))))
+    return text
+
+def floor(p, n, plate, live):
+    """One project as a floor of the building."""
+    act, url = p["links"][0]; more = "".join(f'<a href="{html.escape(u)}">{t(text)}</a>' for text, u in p["links"][1:])
     labels = "".join(f'<span class="label {side}" style="left:{x / 10:g}%;top:{y / 10:g}%">{f"<b>{t(big)}</b>" if big else ""}{t(small)}</span>' for x, y, big, small, side in plate["labels"])
-    return f'''    <section class="win app" id="{p["id"]}" aria-labelledby="{p["id"]}-name">
-      <i class="back"></i>
-      <div class="bar"><div class="lights"></div><h2 id="{p["id"]}-name" translate="no">{t(p["name"])}</h2><div class="tabs"><button type="button" data-tab="app" aria-pressed="true">{"App" if runs else "Picture"}</button><button type="button" data-tab="test" aria-pressed="false">{"QR code" if p["id"] == "holocard" else "Test results"}</button></div></div>
-      <div class="split">
-        <div class="show" data-now="app">
-          <a class="live" href="{html.escape(url)}"{" data-live" if runs else ""} aria-label="{t(p["name"])}: {t(act)}">{shot(p, ' loading="lazy"')}</a>
-          <figure class="test"><div class="stage" data-plate="{p["id"]}" data-inks="{p["inks"]}"><canvas aria-hidden="true"></canvas><div class="labels">{labels}</div></div><figcaption>{t(p["caption"])}</figcaption></figure>
-        </div>
-        <div class="info">
-          {title(p)}
-          <p>{t(p["about"])}</p>
+    steps = "".join(f'<li><button type="button">{t(s)}</button></li>' for s in p["steps"])
+    return f'''    <section class="floor" id="{p["id"]}" data-sign="{n}" aria-labelledby="{p["id"]}-name">
+      <div class="slab" aria-hidden="true"><b>{n}</b></div>
+      <div class="room">
+        <div class="intro">
+          <h2 class="name n-{p["id"]}" id="{p["id"]}-name" translate="no">{t(p["name"])}</h2>
+          <p class="about">{t(p["about"])}</p>
           <p class="do"><a class="push" href="{html.escape(url)}">{t(act)}</a>{more}</p>
-          <dl><dt>How it did</dt><dd>{t(p["holds_up"])}.</dd><dt>Where it falls short</dt><dd>{t(p["falls_short"])}.</dd><dt>Made with</dt><dd>{t(p["tech"])}</dd></dl>
         </div>
+        <div class="demo" data-steps="{len(p["steps"])}">
+          <div class="stage">
+{scene(p, live)}
+          </div>
+          <div class="tests" hidden><div class="plate" data-plate="{p["id"]}" data-inks="{p["inks"]}"><canvas aria-hidden="true"></canvas><div class="labels">{labels}</div></div></div>
+          <div class="tell"><ol>{steps}</ol><p class="caption" hidden>{t(p["caption"])}</p>
+            <p class="swap"><button type="button" data-show="demo" aria-pressed="true">Demo</button><button type="button" data-show="tests" aria-pressed="false">{"QR code" if p["id"] == "holocard" else "Every test"}</button></p>{f'<p class="aside">{p["aside"]}</p>' if p.get("aside") else ""}</div>
+        </div>
+        <dl class="facts"><div><dt>How it did</dt><dd>{t(p["holds_up"])}.</dd></div><div><dt>Where it falls short</dt><dd>{t(p["falls_short"])}.</dd></div><div><dt>Made with</dt><dd>{t(p["tech"])}</dd></div></dl>
       </div>
     </section>
 '''
 
-def tile(p): return f'      <a href="#{p["id"]}">{icon(p["id"])}<span translate="no">{t(p["name"])}</span></a>\n'
-def thumb(p): return f'          <a href="#{p["id"]}" data-pick="{p["id"]}" aria-label="{t(p["name"])}: {t(p["short"])}">{shot(p)}</a>\n'
-def entry(p): return f'          <a href="#{p["id"]}">{icon(p["id"], 22)}<b translate="no">{t(p["name"])}</b><span>{t(p["short"])}</span></a>\n'
+def button(p, n): return f'      <a href="#{p["id"]}"><i>{n}</i><span translate="no">{t(p["name"])}</span></a>\n'
 
 def fill(node, words):
     if isinstance(node, str): return re.sub(r"\{(\w+)\}", lambda m: words[m[1]], node)
@@ -96,9 +117,10 @@ def main():
     data = json.loads((ROOT / "projects.json").read_text("utf8")); last = ROOT / "tools/last.json"; before = json.loads(last.read_text("utf8")) if last.exists() else {}
     values, pages = facts(data, before.get("facts", {})); check(data["claims"], values); words = {k: FORMS[data["facts"][k]["as"]](v) for k, v in values.items()}
     counts = plates.draw(pages, ROOT / "assets") if len(pages) == len(data["sources"]) else before["plates"]      # with a project out of reach, the last plates stay
-    words |= {f"pl_{name}_{k}": f"{v:,}" for name, c in counts.items() for k, v in c.items()}; drawn = json.loads((ROOT / "assets/plates.json").read_text("utf8")); projects = fill(data["projects"], words)
+    words |= {f"pl_{name}_{k}": f"{v:,}" for name, c in counts.items() for k, v in c.items()}; drawn = json.loads((ROOT / "assets/plates.json").read_text("utf8")); _, out, same = trace(); words |= {"pace_off": f"{out:.2f}", "pace_same": f"{same:.2f}"}; projects = fill(data["projects"], words)
     page = ROOT / "index.html"; text = page.read_text("utf8")
-    made = {"menu": map(entry, projects), "dock": map(tile, projects), "thumbs": map(thumb, projects), "projects": (scene(p, drawn[p["id"]]) for p in projects)}
+    top = len(projects); made = {"buttons": (button(p, top - i) for i, p in enumerate(projects))}
+    if "bw_game" in pages: made["floors"] = (floor(p, top - i, drawn[p["id"]], pages) for i, p in enumerate(projects))      # without the orders for floor 3, the floors stay as they are
     for mark, parts in made.items():
         parts = "".join(parts)
         start, end = f"<!-- {mark}: written by tools/build.py -->\n", f"<!-- /{mark} -->"; x = text.index(start) + len(start); y = text.rindex("\n", 0, text.index(end)) + 1; text = text[:x] + parts + text[y:]
