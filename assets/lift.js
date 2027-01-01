@@ -63,7 +63,7 @@ class Demo {
 const made = new Map(demos.map((d) => [d, new Demo(d)])), all = (f) => made.forEach(f);
 const setStop = (on) => { halted = on; stop.setAttribute("aria-pressed", on); $("span", stop).textContent = on ? "Start the demos" : "Stop the demos"; all((d) => { if (!on) d.held = false; d.run(); }); root.classList.toggle("halted", on); };
 setStop(halted); stop.addEventListener("click", () => { setStop(!halted); keep("stop", halted ? "1" : "0"); });
-const watch = new IntersectionObserver((es) => es.forEach((e) => { const on = e.isIntersecting; on ? seen.add(e.target) : seen.delete(e.target); e.target.classList.toggle("seen", on); made.get(e.target).run(); }), { threshold: 0.3 }); demos.forEach((d) => watch.observe(d));
+const watch = new IntersectionObserver((es) => es.forEach((e) => { const on = e.isIntersecting; on ? seen.add(e.target) : seen.delete(e.target); e.target.classList.toggle("seen", on); made.get(e.target).run(); if (on) art.get(e.target)?.(made.get(e.target).at, calm.matches || halted); }), { threshold: 0.3 }); demos.forEach((d) => watch.observe(d));
 
 /* two floors draw on a canvas, and the game loads when the basement is near */
 const soon = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; soon.unobserve(e.target); if (e.target.id === "laps") import("./laps.js"); else import("./scenes.js?v=5").then(async (m) => { const d = e.target.closest(".demo"), f = await m[e.target.dataset.draw](e.target, () => d.classList.contains("seen") && !halted); art.set(d, f); f(made.get(d).at, calm.matches || halted); }); }), { rootMargin: "120%" });
