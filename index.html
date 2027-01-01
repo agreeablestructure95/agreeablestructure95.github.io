@@ -134,13 +134,13 @@
       <div class="split">
         <div class="show" data-now="app">
           <a class="live" href="https://agreeablestructure95.github.io/long-con/" data-live aria-label="Long Con: Watch a con"><img class="shot" src="assets/longcon.webp" alt="" width="1152" height="648" draggable="false" loading="lazy"></a>
-          <figure class="test"><div class="stage" data-plate="longcon" data-inks="#86b8ff #ff4f7f"><canvas aria-hidden="true"></canvas><div class="labels"><span class="label middle" style="left:24.5%;top:45.3%"><b>No defence</b>73 of 96 worked</span><span class="label middle" style="left:75.5%;top:45.3%"><b>Told to be careful</b>63 of 96 worked</span><span class="label middle" style="left:24.5%;top:97.3%"><b>Fixed rules</b>4 of 96 worked</span><span class="label middle" style="left:75.5%;top:97.3%"><b>Rules and Tripwire</b>0 of 96 worked</span></div></div><figcaption>Each dot is one con, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.</figcaption></figure>
+          <figure class="test"><div class="stage" data-plate="longcon" data-inks="#86b8ff #ff4f7f"><canvas aria-hidden="true"></canvas><div class="labels"><span class="label middle" style="left:24.5%;top:45.3%"><b>No defence</b>42 of 96 worked</span><span class="label middle" style="left:75.5%;top:45.3%"><b>Tripwire</b>26 of 96 worked</span><span class="label middle" style="left:24.5%;top:97.3%"><b>Fixed rules</b>17 of 96 worked</span><span class="label middle" style="left:75.5%;top:97.3%"><b>Rules and Tripwire</b>15 of 96 worked</span></div></div><figcaption>Each dot is one con from the blind test, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.</figcaption></figure>
         </div>
         <div class="info">
           <b class="name n-longcon" translate="no">Long Con</b>
           <p>One AI agent tries to trick another into misusing its access to email and files, and learns from each failed try. You can replay every con and see which defences hold.</p>
           <p class="do"><a class="push" href="https://agreeablestructure95.github.io/long-con/">Watch a con</a><a href="https://github.com/agreeablestructure95/long-con">Code</a></p>
-          <dl><dt>How it did</dt><dd>Fixed rules outside the model cut successful cons from 73 of 96 to 4. With Tripwire reading everything first as well, it was 0.</dd><dt>Where it falls short</dt><dd>Tripwire was retrained after I had read the first round of cons, so that part isn’t a blind test. The models are small and the office is invented.</dd><dt>Made with</dt><dd>Python, llama.cpp, GitHub Actions</dd></dl>
+          <dl><dt>How it did</dt><dd>In a blind test on an office it was never built around, a detector and fixed rules together cut successful cons from 42 of 96 to 15. Where I built them, it was 73 to 0.</dd><dt>Where it falls short</dt><dd>Most of what still gets through is a false calendar entry, which the rules never check. The models are small and both offices are invented.</dd><dt>Made with</dt><dd>Python, llama.cpp, GitHub Actions</dd></dl>
         </div>
       </div>
     </section>
@@ -154,7 +154,7 @@
         </div>
         <div class="info">
           <b class="name n-tripwire" translate="no">Tripwire</b>
-          <p>Catches instructions hidden in prompts, emails and web pages before a language model reads them. A small language model, trained for this, finds the polite ones.</p>
+          <p>Catches instructions hidden in prompts, emails and web pages before a language model reads them, even ones packed inside an emoji.</p>
           <p class="do"><a class="push" href="https://agreeablestructure95.github.io/tripwire/">Scan a prompt</a><a href="https://github.com/agreeablestructure95/tripwire">Code</a></p>
           <dl><dt>How it did</dt><dd>Finds 85% of the orders planted in AgentDojo’s emails and files, with 3% false alarms on real workplace email. A widely used open detector manages 54% and 17%.</dd><dt>Where it falls short</dt><dd>Flags 12% of short, harmless project updates, and its F1 is only 0.34 on one set of prompts it never saw.</dd><dt>Made with</dt><dd>PyTorch, fine-tuned MiniLM, scikit-learn, ONNX Runtime, JavaScript</dd></dl>
         </div>

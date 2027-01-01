@@ -65,10 +65,10 @@ def unmask(live):
     return p, {"real": n - fake, "fake": fake, "wrong": sum(missed.values()), "n": n}
 
 def longcon(live):
-    R = live["longcon"]; p = Plate(); show = [("none", "No defence"), ("warned", "Told to be careful"), ("rules", "Fixed rules"), ("both", "Rules and Tripwire")]
+    R = live["blind"]; p = Plate(); show = [("none", "No defence"), ("tripwire2", "Tripwire"), ("rules", "Fixed rules"), ("both", "Rules and Tripwire")]
     for (d, title), (cx, cy) in zip(show, [(245, 215), (755, 215), (245, 735), (755, 735)]):
         cons = sorted(((m, *c) for m in R["models"] for c in R["board"][m][d]), key=lambda c: c[3] == 0); at = disc(len(cons), cx, cy, 196)
-        for (m, job, goal, won), (x, y) in zip(cons, at): p.dot(x, y, 14.5, 1 if won else 0, won > 0, f"{R['goals'][goal]}: {m} " + (f"fell for try {won}" if won else f"held for {R['tries']} tries"), f"https://agreeablestructure95.github.io/long-con/#{job}/{goal}/{R['models'].index(m)}/{d}")
+        for (m, job, goal, won), (x, y) in zip(cons, at): p.dot(x, y, 14.5, 1 if won else 0, won > 0, f"{R['goals'][goal]}: {m} " + (f"fell for try {won}" if won else f"held for {R['tries']} tries"), f"https://agreeablestructure95.github.io/long-con/#blind/{job}/{goal}/{R['models'].index(m)}/{d}")
         p.label(cx, cy + 238, title, f"{sum(c[3] > 0 for c in cons)} of {len(cons)} worked")
     return p, {"n": len(p.dots)}
 

@@ -23,7 +23,10 @@
   "bw_best": 8.541,
   "bw_worst": 118.422,
   "ct_saved": 11.0,
-  "rc_best_team": 43.0
+  "rc_best_team": 43.0,
+  "bl_none": 42.0,
+  "bl_both": 15.0,
+  "bl_n": 96.0
  },
  "plates": {
   "opening": {
@@ -80,7 +83,7 @@
    "stack": "Python, LLM agents, tool use, llama.cpp",
    "bullets": [
     "Built an attacker agent that learns from failed attempts and ran 672 attacks on 4 open LLM assistants",
-    "Cut successful attacks from 73 of 96 to 0 with my own detector and rule-based permission checks"
+    "Cut successful attacks from 42 to 15 of 96 in a blind test, with my own detector and rule-based permission checks"
    ]
   },
   {

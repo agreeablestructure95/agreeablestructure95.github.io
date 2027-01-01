@@ -9,7 +9,8 @@
   "bullwhip": "https://agreeablestructure95.github.io/bullwhip/data/results.json",
   "codethree": "https://agreeablestructure95.github.io/code-three/data/results.json",
   "bw_game": "https://agreeablestructure95.github.io/bullwhip/data/2-quiet.json",
-  "ct_calls": "https://agreeablestructure95.github.io/code-three/data/learned.json"
+  "ct_calls": "https://agreeablestructure95.github.io/code-three/data/learned.json",
+  "blind": "https://agreeablestructure95.github.io/long-con/blind/results.json"
  },
  "facts": {
   "face_auc": {
@@ -135,6 +136,21 @@
    "path": "all.*.right",
    "as": "whole",
    "take": "max"
+  },
+  "bl_none": {
+   "from": "blind",
+   "path": "all.none.fooled",
+   "as": "whole"
+  },
+  "bl_both": {
+   "from": "blind",
+   "path": "all.both.fooled",
+   "as": "whole"
+  },
+  "bl_n": {
+   "from": "blind",
+   "path": "all.none.n",
+   "as": "whole"
   }
  },
  "claims": [
@@ -183,6 +199,11 @@
    "ct_saved",
    ">",
    0
+  ],
+  [
+   "bl_both",
+   "<",
+   "bl_none"
   ]
  ],
  "projects": [
@@ -227,8 +248,8 @@
     648
    ],
    "about": "One AI agent tries to trick another into misusing its access to email and files, and learns from each failed try. You can replay every con and see which defences hold.",
-   "holds_up": "Fixed rules outside the model cut successful cons from {con_none} of {con_n} to {con_rules}. With Tripwire reading everything first as well, it was {con_both}",
-   "falls_short": "Tripwire was retrained after I had read the first round of cons, so that part isn’t a blind test. The models are small and the office is invented",
+   "holds_up": "In a blind test on an office it was never built around, a detector and fixed rules together cut successful cons from {bl_none} of {bl_n} to {bl_both}. Where I built them, it was {con_none} to {con_both}",
+   "falls_short": "Most of what still gets through is a false calendar entry, which the rules never check. The models are small and both offices are invented",
    "tech": "Python, llama.cpp, GitHub Actions",
    "links": [
     [
@@ -242,7 +263,7 @@
    ],
    "short": "An AI con artist against AI assistants",
    "inks": "#86b8ff #ff4f7f",
-   "caption": "Each dot is one con, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.",
+   "caption": "Each dot is one con from the blind test, tried on an AI assistant. The hollow ones worked. Pick any dot to watch it.",
    "halo": [
     "#ff3f74",
     "#6a5bff"
@@ -257,7 +278,7 @@
     1152,
     648
    ],
-   "about": "Catches instructions hidden in prompts, emails and web pages before a language model reads them. A small language model, trained for this, finds the polite ones.",
+   "about": "Catches instructions hidden in prompts, emails and web pages before a language model reads them, even ones packed inside an emoji.",
    "holds_up": "Finds {tw_caught} of the orders planted in AgentDojo’s emails and files, with {tw_mail} false alarms on real workplace email. A widely used open detector manages {tw_theirs} and {tw_mail_theirs}",
    "falls_short": "Flags {tw_updates} of short, harmless project updates, and its F1 is only 0.34 on one set of prompts it never saw",
    "tech": "PyTorch, fine-tuned MiniLM, scikit-learn, ONNX Runtime, JavaScript",
@@ -503,7 +524,7 @@
    "stack": "Python, LLM agents, tool use, llama.cpp",
    "bullets": [
     "Built an attacker agent that learns from failed attempts and ran {con_total} attacks on 4 open LLM assistants",
-    "Cut successful attacks from {con_none} of {con_n} to {con_both} with my own detector and rule-based permission checks"
+    "Cut successful attacks from {bl_none} to {bl_both} of {bl_n} in a blind test, with my own detector and rule-based permission checks"
    ]
   },
   {
